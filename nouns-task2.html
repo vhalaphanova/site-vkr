@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 2: Сортировка</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .sort-container {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+      align-items: flex-start;
+    }
+    .bucket {
+      flex: 1;
+      background: #f9fbfd;
+      border: 2px dashed #4a7cbf;
+      border-radius: 12px;
+      padding: 15px;
+      min-height: 250px;
+      transition: background 0.2s;
+    }
+    .bucket h3 {
+      margin-top: 0;
+      text-align: center;
+      color: #345f96;
+      font-size: 18px;
+    }
+    .bucket.drag-over {
+      background: #e3effc;
+      border-style: solid;
+    }
+    .words-to-drag {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 30px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    
+    /* Клик-версия для тач-экранов */
+    .drag-word {
+      padding: 8px 15px;
+      background: #4a7cbf;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 16px;
+      transition: transform 0.1s;
+    }
+    .drag-word:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(74, 124, 191, 0.3);
+    }
+    .drag-word.hidden {
+      display: none;
+    }
+    /* Выбранное слово */
+    .drag-word.selected {
+      background: #345f96;
+      box-shadow: 0 0 0 3px rgba(74, 124, 191, 0.4);
+    }
+
+    .dropped-word {
+      background: #e6f4ea;
+      color: #137333;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      border: 1px solid #137333;
+    }
+	
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Учебный ресурс: Экспрессивная сила русского суффикса</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="theory.html">Теория</a>
+    <a href="practice.html" class="active">Практика</a>
+  </nav>
+
+  <main>
+    <p><a href="practice-nouns.html" class="back-link">← Назад к шагам (Существительные)</a></p>
+
+    <section class="task">
+      <h2>Шаг 2. Разложи по группам</h2>
+      <p><strong>Задание:</strong> Нажмите на слово, а затем на нужную корзину, чтобы распределить слова по группам.</p>
+      
+      <div style="margin-bottom: 20px; font-size: 15px; color: #555;">
+        <em>Подсказка:</em><br>
+        • В первую корзину (размер и эмоция) кладите слова с суффиксами уменьшительности, увеличительности, ласки или уничижения.<br>
+        • Во вторую корзину (стилистическая окраска) — слова, которые переводят предмет в разряд разговорных или просторечных.
+      </div>
+
+      <!-- Слова для перетаскивания -->
+      <div class="words-to-drag" id="words-pool">
+        <div class="drag-word" data-group="size">домик</div>
+        <div class="drag-word" data-group="style">неженка</div>
+        <div class="drag-word" data-group="size">ручища</div>
+        <div class="drag-word" data-group="style">старушенция</div>
+        <div class="drag-word" data-group="size">книжонка</div>
+        <div class="drag-word" data-group="style">бумаженция</div>
+        <div class="drag-word" data-group="size">сумочка</div>
+        <div class="drag-word" data-group="style">сеструха</div>
+      </div>
+
+      <!-- Корзины -->
+      <div class="sort-container">
+        <div class="bucket" id="bucket-size" data-accept="size">
+          <h3>Размер и эмоция</h3>
+        </div>
+        <div class="bucket" id="bucket-style" data-accept="style">
+          <h3>Стилистическая окраска</h3>
+        </div>
+      </div>
+
+      <div id="task-result" class="result-message" style="display: none; margin-top: 30px;"></div>
+      
+      <!-- Кнопка сброса -->
+      <div style="margin-top: 20px; text-align: center;">
+        <button id="reset-btn" class="btn" style="background: #fce8e6; color: #c5221f; border: 1px solid #c5221f; display: none;">Пройти заново</button>
+      </div>
+    </section>
+
+    <div class="bottom-nav" style="margin-top: 40px; display: flex; justify-content: space-between;">
+      <a href="nouns-task1.html" class="btn">← Назад к Шагу 1</a>
+      <a href="#" class="btn" id="next-btn" style="display: none;">Далее →</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2027. Учебный ресурс по теме «Экспрессивные суффиксы».
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const dragWords = document.querySelectorAll('.drag-word');
+      const buckets = document.querySelectorAll('.bucket');
+      const resultDiv = document.getElementById('task-result');
+      const nextBtn = document.getElementById('next-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      
+      let selectedWord = null; // Для клика
+      let correctCount = 0;
+      const totalWords = dragWords.length;
+
+      // === ВОССТАНОВЛЕНИЕ СОСТОЯНИЯ ПРИ ЗАГРУЗКЕ ===
+      if (localStorage.getItem('nouns_task2_done') === 'true') {
+        // Программно раскидываем слова по корзинам
+        dragWords.forEach(word => {
+          const group = word.getAttribute('data-group');
+          const bucket = document.querySelector(`.bucket[data-accept="${group}"]`);
+          if (bucket) {
+            const droppedDiv = document.createElement('div');
+            droppedDiv.className = 'dropped-word';
+            droppedDiv.textContent = word.textContent;
+            bucket.appendChild(droppedDiv);
+            word.classList.add('hidden');
+          }
+        });
+
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result-message success';
+        resultDiv.innerText = '✅ Вы уже успешно выполнили это задание!';
+        nextBtn.style.display = 'inline-block';
+        resetBtn.style.display = 'inline-block';
+        correctCount = totalWords;
+      }
+
+      // === КНОПКА СБРОСА ===
+      resetBtn.addEventListener('click', () => {
+        localStorage.removeItem('nouns_task2_done');
+        location.reload();
+      });
+
+      // === КЛИК ПО СЛОВУ ===
+      dragWords.forEach(word => {
+        word.addEventListener('click', () => {
+          if (word.classList.contains('hidden')) return; // Уже в корзине
+
+          // Снимаем выделение с других
+          dragWords.forEach(w => w.classList.remove('selected'));
+          
+          word.classList.add('selected');
+          selectedWord = word;
+          
+          // Сброс старого результата при новом действии
+          localStorage.removeItem('nouns_task2_done');
+          resultDiv.style.display = 'none';
+          nextBtn.style.display = 'none';
+          resetBtn.style.display = 'none';
+        });
+      });
+
+      // === КЛИК ПО КОРЗИНЕ ===
+      buckets.forEach(bucket => {
+        bucket.addEventListener('click', () => {
+          if (!selectedWord) {
+            // Если кликнули по корзине, но слово не выбрано — ничего не делаем
+            return;
+          }
+
+          const wordGroup = selectedWord.getAttribute('data-group');
+          const bucketGroup = bucket.getAttribute('data-accept');
+
+          if (wordGroup === bucketGroup) {
+            // ПРАВИЛЬНО
+            const droppedDiv = document.createElement('div');
+            droppedDiv.className = 'dropped-word';
+            droppedDiv.textContent = selectedWord.textContent;
+            bucket.appendChild(droppedDiv);
+            
+            selectedWord.classList.remove('selected');
+            selectedWord.classList.add('hidden');
+            selectedWord = null;
+            correctCount++;
+
+            if (correctCount === totalWords) {
+              resultDiv.style.display = 'block';
+              resultDiv.className = 'result-message success';
+              resultDiv.innerText = '✅ Отлично! Вы правильно разложили все слова по группам.';
+              nextBtn.style.display = 'inline-block';
+              resetBtn.style.display = 'inline-block';
+              localStorage.setItem('nouns_task2_done', 'true');
+            }
+          } else {
+            // НЕПРАВИЛЬНО
+            selectedWord.style.backgroundColor = '#c5221f';
+            setTimeout(() => {
+              if (selectedWord) {
+                selectedWord.style.backgroundColor = '#4a7cbf';
+                selectedWord.classList.remove('selected');
+                selectedWord = null;
+              }
+            }, 800);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

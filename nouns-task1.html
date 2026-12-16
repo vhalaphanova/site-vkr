@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 1: Собери слово</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .drag-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      margin-top: 20px;
+      align-items: flex-start;
+    }
+    .bases, .suffixes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .base-item {
+      padding: 12px 15px;
+      background: #fff;
+      border: 2px dashed #4a7cbf;
+      border-radius: 8px;
+      font-size: 15px;
+      min-width: 220px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .base-item:hover {
+      background: #f4f8fd;
+    }
+    .base-item.selected {
+      background: #d0e3f8;
+      border-style: solid;
+      border-color: #345f96;
+      box-shadow: 0 0 8px rgba(74, 124, 191, 0.4);
+    }
+    .base-item.success {
+      background-color: #e6f4ea;
+      border-color: #137333;
+      color: #137333;
+      border-style: solid;
+      font-weight: 500;
+      cursor: default;
+    }
+    .suffix-item {
+      padding: 10px 20px;
+      background: #e3effc;
+      border: 2px solid #4a7cbf;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #345f96;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s, box-shadow 0.2s;
+      align-self: flex-start;
+      min-width: 80px;
+      text-align: center;
+    }
+    .suffix-item:hover {
+      box-shadow: 0 4px 8px rgba(74, 124, 191, 0.2);
+      transform: translateY(-2px);
+    }
+    .suffix-item.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Учебный ресурс: Экспрессивная сила русского суффикса</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="theory.html">Теория</a>
+    <a href="practice.html" class="active">Практика</a>
+  </nav>
+
+  <main>
+    <p><a href="practice-nouns.html" class="back-link">← Назад к шагам (Существительные)</a></p>
+
+    <section class="task">
+      <h2>Шаг 1. Собери слово</h2>
+      <p><strong>Задание:</strong> Нажмите сначала на основу (например, «Дом»), а затем на подходящий суффикс, чтобы образовать слово с нужным значением.</p>
+      
+      <div style="margin-bottom: 20px; font-size: 15px; color: #555; background: #f4f8fd; padding: 12px; border-radius: 8px;">
+        <em>Подсказка:</em><br>
+        • <b>-ик-, -чик-</b> — уменьшительно-ласкательное значение<br>
+        • <b>-ищ-</b> — увеличительное значение<br>
+        • <b>-ишк-, -оньк-</b> — пренебрежительное или ласкательное
+      </div>
+
+      <div class="drag-container">
+        <div class="bases" id="bases-container">
+          <!-- Данные для восстановления -->
+          <div class="base-item" data-answer="ик" data-result="домик" data-base-text="Дом (маленький)">Дом (маленький)</div>
+          <div class="base-item" data-answer="ищ" data-result="домище" data-base-text="Дом (большой)">Дом (большой)</div>
+          <div class="base-item" data-answer="ишк" data-result="домишко" data-base-text="Дом (плохонький)">Дом (плохонький)</div>
+          
+          <div class="base-item" data-answer="ик" data-result="котик" data-base-text="Кот (маленький)">Кот (маленький)</div>
+          <div class="base-item" data-answer="ищ" data-result="ручища" data-base-text="Рука (большая)">Рука (большая)</div>
+          <div class="base-item" data-answer="чик" data-result="карманчик" data-base-text="Карман (маленький)">Карман (маленький)</div>
+          <div class="base-item" data-answer="очк" data-result="сумочка" data-base-text="Сумка (ласкательно)">Сумка (ласкательно)</div>
+          <div class="base-item" data-answer="оньк" data-result="берёзонька" data-base-text="Берёза (ласкательно)">Берёза (ласкательно)</div>
+        </div>
+
+        <div class="suffixes" id="suffixes-container">
+          <div class="suffix-item" data-suffix="ищ">-ищ-</div>
+          <div class="suffix-item" data-suffix="ик">-ик-</div>
+          <div class="suffix-item" data-suffix="ишк">-ишк-</div>
+          
+          <div class="suffix-item" data-suffix="ик">-ик-</div>
+          <div class="suffix-item" data-suffix="ищ">-ищ-</div>
+          <div class="suffix-item" data-suffix="чик">-чик-</div>
+          <div class="suffix-item" data-suffix="очк">-очк-</div>
+          <div class="suffix-item" data-suffix="оньк">-оньк-</div>
+        </div>
+      </div>
+
+      <div id="task-result" class="result-message" style="display: none; margin-top: 30px;"></div>
+      
+      <!-- Кнопка сброса -->
+      <div style="margin-top: 20px; text-align: center;">
+        <button id="reset-btn" class="btn" style="background: #fce8e6; color: #c5221f; border: 1px solid #c5221f; display: none;">Пройти заново</button>
+      </div>
+    </section>
+
+    <div class="bottom-nav" style="margin-top: 40px; display: flex; justify-content: space-between;">
+      <a href="practice-nouns.html" class="btn">← К списку шагов</a>
+      <a href="#" class="btn" id="next-btn" style="display: none;">Далее →</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2027. Учебный ресурс по теме «Экспрессивные суффиксы».
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const suffixItems = document.querySelectorAll('.suffix-item');
+      const baseItems = document.querySelectorAll('.base-item');
+      const resetBtn = document.getElementById('reset-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const resultDiv = document.getElementById('task-result');
+      
+      let selectedBase = null;
+      let correctCount = 0;
+      const totalTasks = baseItems.length;
+
+      // Функция для восстановления состояния (если уже выполнено)
+      function restoreCompletedState() {
+        if (localStorage.getItem('nouns_task1_done') === 'true') {
+          // Проходим по всем основам и "собираем" их визуально
+          baseItems.forEach(base => {
+            const resultWord = base.getAttribute('data-result');
+            const baseText = base.getAttribute('data-base-text');
+            if (resultWord && baseText) {
+              base.textContent = baseText.split(' (')[0] + ' (' + baseText.split(' (')[1] + ' → ' + resultWord;
+              base.classList.add('success');
+            }
+          });
+          // Прячем все суффиксы
+          suffixItems.forEach(s => s.classList.add('hidden'));
+          
+          resultDiv.style.display = 'block';
+          resultDiv.className = 'result-message success';
+          resultDiv.innerText = '✅ Вы уже успешно выполнили это задание!';
+          
+          nextBtn.style.display = 'inline-block';
+          resetBtn.style.display = 'inline-block';
+          correctCount = totalTasks;
+        }
+      }
+
+      // Вызываем восстановление при загрузке
+      restoreCompletedState();
+
+      // Кнопка "Пройти заново"
+      resetBtn.addEventListener('click', () => {
+        localStorage.removeItem('nouns_task1_done');
+        location.reload(); // Перезагружаем страницу, чтобы сбросить всё
+      });
+
+      // Клик по основе
+      baseItems.forEach(base => {
+        base.addEventListener('click', () => {
+          if (base.classList.contains('success')) return; // Уже собрано
+          
+          baseItems.forEach(b => b.classList.remove('selected'));
+          base.classList.add('selected');
+          selectedBase = base;
+          
+          // Если начали заново, скрываем старые плашки
+          localStorage.removeItem('nouns_task1_done');
+          resultDiv.style.display = 'none';
+          nextBtn.style.display = 'none';
+          resetBtn.style.display = 'none';
+        });
+      });
+
+      // Клик по суффиксу
+      suffixItems.forEach(suffix => {
+        suffix.addEventListener('click', () => {
+          if (suffix.classList.contains('hidden')) return;
+
+          if (!selectedBase) {
+            alert('Сначала нажмите на слово слева, а затем на суффикс!');
+            return;
+          }
+
+          const baseAnswer = selectedBase.getAttribute('data-answer');
+          const suffixAnswer = suffix.getAttribute('data-suffix');
+          const resultWord = selectedBase.getAttribute('data-result');
+          const baseText = selectedBase.getAttribute('data-base-text');
+
+          if (baseAnswer === suffixAnswer) {
+            selectedBase.textContent = baseText.split(' (')[0] + ' (' + baseText.split(' (')[1] + ' → ' + resultWord;
+            selectedBase.classList.remove('selected');
+            selectedBase.classList.add('success');
+            suffix.classList.add('hidden');
+            correctCount++;
+            selectedBase = null;
+
+            if (correctCount === totalTasks) {
+              resultDiv.style.display = 'block';
+              resultDiv.className = 'result-message success';
+              resultDiv.innerText = '✅ Отлично! Вы правильно образовали все 8 слов и вспомнили значения суффиксов.';
+              
+              nextBtn.style.display = 'inline-block';
+              resetBtn.style.display = 'inline-block';
+              localStorage.setItem('nouns_task1_done', 'true');
+            }
+          } else {
+            selectedBase.style.borderColor = '#c5221f';
+            selectedBase.style.backgroundColor = '#fce8e6';
+            setTimeout(() => {
+              selectedBase.style.borderColor = '#4a7cbf';
+              selectedBase.style.backgroundColor = '#fff';
+            }, 800);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

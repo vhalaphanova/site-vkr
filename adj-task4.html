@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шаг 4: Мастер суффиксов</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .game-box {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #d0dae8;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e6edf5;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .timer {
+      color: #1a56db;
+      background: #eef4fc;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .timer.warning {
+      color: #c5221f;
+      background: #fce8e6;
+    }
+    .hint-bar {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 12px;
+      min-height: 20px;
+    }
+    .active-card {
+      font-size: 28px;
+      font-weight: 600;
+      color: #1e293b;
+      background: #f4f8fd;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 35px 20px;
+      margin: 0 auto 30px;
+      max-width: 340px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .active-card:hover {
+      border-color: #4a7cbf;
+    }
+    /* Состояние, когда ученик нажал на карточку */
+    .active-card.selected {
+      background: #e3effc;
+      border-color: #2563eb;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
+      transform: translateY(-3px) scale(1.02);
+    }
+    .active-card.pop {
+      transform: scale(0.92);
+      opacity: 0.3;
+    }
+    .baskets {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .basket-btn {
+      flex: 1 1 180px;
+      padding: 22px 14px;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 600;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .basket-btn.ready {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .basket-btn:hover {
+      background: #f1f5f9;
+      border-color: #4a7cbf;
+    }
+    .basket-btn.flash-correct {
+      background: #e6f4ea !important;
+      border-color: #137333 !important;
+      color: #137333 !important;
+    }
+    .basket-btn.flash-wrong {
+      background: #fce8e6 !important;
+      border-color: #c5221f !important;
+      color: #c5221f !important;
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .start-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      margin-top: 15px;
+    }
+    .start-btn:hover {
+      background: #1d4ed8;
+    }
+    .stats-grid {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin: 25px 0;
+    }
+    .stat-card {
+      flex: 1;
+      padding: 15px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .stat-num {
+      font-size: 26px;
+      font-weight: 700;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Учебный ресурс: Экспрессивная сила русского суффикса</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="theory.html">Теория</a>
+    <a href="practice.html" class="active">Практика</a>
+  </nav>
+
+  <main>
+    <p><a href="practice-adjectives.html" class="back-link">← Назад к шагам (Прилагательные)</a></p>
+
+    <section class="task">
+      <h2>Шаг 4. Мастер суффиксов</h2>
+      <p><strong>Задание:</strong> Распределите как можно больше прилагательных с экспрессивными суффиксами по нужным корзинам за 2 минуты. Нажмите на карточку со словом, а затем — на подходящую корзину.</p>
+
+      <div class="game-box">
+        <!-- ЭКРАН 1: СТАРТ -->
+        <div id="start-screen">
+          <h3>Готовы проверить свою скорость и знания?</h3>
+          <p style="color: #475569; margin-bottom: 20px;">
+            У вас будет <strong>2 минуты</strong>. Нажимайте на карточку со словом и отправляйте её в корзину с нужным значением.
+          </p>
+          <button class="start-btn" id="start-btn">Начать игру</button>
+        </div>
+
+        <!-- ЭКРАН 2: ИГРА -->
+        <div id="play-screen" style="display: none;">
+          <div class="game-header">
+            <span>Верно: <strong id="live-score" style="color: #137333;">0</strong></span>
+            <span class="timer" id="timer-display">02:00</span>
+          </div>
+
+          <div class="hint-bar" id="hint-bar">Нажмите на карточку со словом</div>
+          <div class="active-card" id="word-card">загрузка...</div>
+
+          <div class="baskets">
+            <button class="basket-btn" data-type="weak">Слабая степень</button>
+            <button class="basket-btn" data-type="strong">Сильная степень</button>
+            <button class="basket-btn" data-type="affectionate">Ласкательность</button>
+          </div>
+        </div>
+
+        <!-- ЭКРАН 3: РЕЗУЛЬТАТЫ -->
+        <div id="result-screen" style="display: none;">
+          <h3 id="rank-title">Время вышло!</h3>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-num" id="final-correct" style="color: #137333;">0</span>
+              <span>Верно</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="final-wrong" style="color: #c5221f;">0</span>
+              <span>Ошибок</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="final-accuracy" style="color: #1a56db;">0%</span>
+              <span>Точность</span>
+            </div>
+          </div>
+          <button class="start-btn" id="restart-btn">Сыграть ещё раз</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-nav" style="margin-top: 40px; display: flex; justify-content: space-between;">
+      <a href="practice-adjectives.html" class="btn">← К списку шагов</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2027. Учебный ресурс по теме «Экспрессивные суффиксы».
+  </footer>
+
+   <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const wordsBank = [
+        { word: 'красноватый', type: 'weak' },
+        { word: 'синеватый', type: 'weak' },
+        { word: 'слабоватый', type: 'weak' },
+        { word: 'рыжеватый', type: 'weak' },
+        { word: 'глуповатый', type: 'weak' },
+        { word: 'узковатый', type: 'weak' },
+        { word: 'сладковатый', type: 'weak' },
+        { word: 'скучноватый', type: 'weak' },
+        { word: 'горьковатый', type: 'weak' },
+        { word: 'тепловатый', type: 'weak' },
+
+        { word: 'большущий', type: 'strong' },
+        { word: 'здоровенный', type: 'strong' },
+        { word: 'толстенный', type: 'strong' },
+        { word: 'широченный', type: 'strong' },
+        { word: 'страшенный', type: 'strong' },
+        { word: 'хитрющий', type: 'strong' },
+        { word: 'жаднющий', type: 'strong' },
+        { word: 'грязнющий', type: 'strong' },
+        { word: 'умнющий', type: 'strong' },
+        { word: 'длиннющий', type: 'strong' },
+
+        { word: 'синенький', type: 'affectionate' },
+        { word: 'светленький', type: 'affectionate' },
+        { word: 'молоденький', type: 'affectionate' },
+        { word: 'новёхонький', type: 'affectionate' },
+        { word: 'здоровёхонький', type: 'affectionate' },
+        { word: 'сладёхонький', type: 'affectionate' },
+        { word: 'кругленький', type: 'affectionate' },
+        { word: 'полнёхонький', type: 'affectionate' },
+        { word: 'белёхонький', type: 'affectionate' },
+        { word: 'умненький', type: 'affectionate' }
+      ];
+
+      let shuffledWords = [];
+      let currentIndex = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let timeLeft = 120;
+      let timerInterval = null;
+      let isCardSelected = false;
+
+      const startScreen = document.getElementById('start-screen');
+      const playScreen = document.getElementById('play-screen');
+      const resultScreen = document.getElementById('result-screen');
+      const wordCard = document.getElementById('word-card');
+      const hintBar = document.getElementById('hint-bar');
+      const timerDisplay = document.getElementById('timer-display');
+      const liveScore = document.getElementById('live-score');
+      const basketBtns = document.querySelectorAll('.basket-btn');
+
+      function shuffle(array) {
+        return [...array].sort(() => Math.random() - 0.5);
+      }
+
+      function formatTime(seconds) {
+        const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+        const s = (seconds % 60).toString().padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function setCardSelection(selected) {
+        isCardSelected = selected;
+        if (selected) {
+          wordCard.classList.add('selected');
+          hintBar.textContent = 'Теперь выберите нужную корзину';
+          basketBtns.forEach(b => b.classList.add('ready'));
+        } else {
+          wordCard.classList.remove('selected');
+          hintBar.textContent = 'Нажмите на карточку со словом';
+          basketBtns.forEach(b => b.classList.remove('ready'));
+        }
+      }
+
+      function showNextWord() {
+        if (currentIndex >= shuffledWords.length) {
+          shuffledWords = shuffle(wordsBank);
+          currentIndex = 0;
+        }
+        setCardSelection(false);
+        wordCard.classList.add('pop');
+        setTimeout(() => {
+          wordCard.textContent = shuffledWords[currentIndex].word;
+          wordCard.classList.remove('pop');
+        }, 120);
+      }
+
+      function startGame() {
+        clearInterval(timerInterval);
+        shuffledWords = shuffle(wordsBank);
+        currentIndex = 0;
+        correctCount = 0;
+        wrongCount = 0;
+        timeLeft = 120;
+
+        liveScore.textContent = '0';
+        timerDisplay.textContent = formatTime(timeLeft);
+        timerDisplay.classList.remove('warning');
+
+        startScreen.style.display = 'none';
+        resultScreen.style.display = 'none';
+        playScreen.style.display = 'block';
+
+        setCardSelection(false);
+        wordCard.textContent = shuffledWords[currentIndex].word;
+
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          timerDisplay.textContent = formatTime(timeLeft);
+          if (timeLeft <= 15) {
+            timerDisplay.classList.add('warning');
+          }
+          if (timeLeft <= 0) {
+            endGame();
+          }
+        }, 1000);
+      }
+
+      function endGame() {
+        clearInterval(timerInterval);
+        playScreen.style.display = 'none';
+        resultScreen.style.display = 'block';
+
+        const total = correctCount + wrongCount;
+        const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+        document.getElementById('final-correct').textContent = correctCount;
+        document.getElementById('final-wrong').textContent = wrongCount;
+        document.getElementById('final-accuracy').textContent = accuracy + '%';
+
+        const rankTitle = document.getElementById('rank-title');
+        if (total === 0) {
+          rankTitle.textContent = 'Вы не успели распределить ни одной карточки. Попробуйте снова!';
+        } else if (accuracy >= 85) {
+          rankTitle.textContent = '🏆 Вы настоящий мастер суффиксов!';
+        } else if (accuracy >= 60) {
+          rankTitle.textContent = '👍 Хорошая разминка!';
+        } else {
+          rankTitle.textContent = '📚 Нужна практика';
+        }
+
+        if (accuracy >= 70 && correctCount >= 5) {
+          localStorage.setItem('adj_task4_done', 'true');
+        }
+      }
+
+      wordCard.addEventListener('click', () => {
+        setCardSelection(!isCardSelected);
+      });
+
+      basketBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!isCardSelected) {
+            hintBar.textContent = '⚠️ Сначала нажмите на карточку со словом!';
+            wordCard.style.borderColor = '#2563eb';
+            setTimeout(() => {
+              if (!isCardSelected) wordCard.style.borderColor = '#cbd5e1';
+            }, 300);
+            return;
+          }
+
+          const chosenType = btn.getAttribute('data-type');
+          const actualType = shuffledWords[currentIndex].type;
+
+          if (chosenType === actualType) {
+            correctCount++;
+            liveScore.textContent = correctCount;
+            btn.classList.add('flash-correct');
+            setTimeout(() => btn.classList.remove('flash-correct'), 200);
+          } else {
+            wrongCount++;
+            btn.classList.add('flash-wrong');
+            setTimeout(() => btn.classList.remove('flash-wrong'), 300);
+          }
+
+          currentIndex++;
+          showNextWord();
+        });
+      });
+
+      document.getElementById('start-btn').addEventListener('click', startGame);
+      document.getElementById('restart-btn').addEventListener('click', startGame);
+    });
+  </script>
+

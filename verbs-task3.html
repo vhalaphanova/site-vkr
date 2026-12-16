@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шаг 3: Морфемный прицел — Глаголы</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .morpheme-list { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+    .word-row {
+      background: #fff; padding: 16px 20px; border-radius: 10px;
+      border: 1px solid #d0dae8; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 15px; transition: all 0.2s;
+    }
+    .word-row.solved { background: #f4fbf6; border-color: #137333; }
+    .morphemes-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .morph-btn {
+      padding: 10px 16px; background: #f4f8fd; border: 2px solid #d0dae8;
+      border-radius: 8px; font-size: 20px; font-weight: 600; color: #1e293b;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    .morph-btn:hover:not(:disabled) { background: #e3effc; border-color: #4a7cbf; transform: translateY(-2px); }
+    .morph-btn.correct { background: #e6f4ea; border-color: #137333; color: #137333; }
+    .morph-btn.wrong { animation: shake 0.4s; background: #fce8e6; border-color: #c5221f; color: #c5221f; }
+    .morph-btn:disabled { cursor: default; }
+    .status-badge { font-size: 14px; font-weight: 500; color: #64748b; }
+    .word-row.solved .status-badge { color: #137333; font-weight: 600; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .btn-reset-custom {
+      display: inline-block; padding: 10px 24px; background: #fff; color: #c5221f;
+      border: 1px solid #f5c2c0; border-radius: 6px; font-size: 16px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-reset-custom:hover { background: #fce8e6; border-color: #c5221f; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Учебный ресурс: Экспрессивная сила русского суффикса</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="theory.html">Теория</a>
+    <a href="practice.html" class="active">Практика</a>
+  </nav>
+
+  <main>
+    <p><a href="practice-verbs.html" class="back-link">← Назад к шагам (Глаголы)</a></p>
+
+    <section class="task">
+      <h2>Шаг 3. Морфемный прицел</h2>
+      <p><strong>Задание:</strong> Найдите в каждом глаголе экспрессивный суффикс и нажмите именно на него.</p>
+
+      <div class="morpheme-list" id="morpheme-list"></div>
+
+      <div id="task-result" class="result-message" style="display: none; margin-top: 25px;"></div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <button type="button" class="btn-reset-custom" id="reset-btn" style="display: none;">Пройти заново</button>
+      </div>
+    </section>
+
+    <div class="bottom-nav" style="margin-top: 40px; display: flex; justify-content: space-between;">
+      <a href="verbs-task2.html" class="btn">← Назад к Шагу 2</a>
+      <a href="verbs-task4.html" class="btn" id="next-btn" style="display: none;">Далее →</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2027. Учебный ресурс по теме «Экспрессивные суффиксы».
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const wordsData = [
+        { parts: ['по', 'гляд', 'ыва', 'ть'], target: 2, hint: 'Суффикс -ыва- (повторяющееся действие)' },
+        { parts: ['толк', 'ану', 'ть'], target: 1, hint: 'Суффикс -ану- (резкое действие)' },
+        { parts: ['на', 'свист', 'ыва', 'ть'], target: 2, hint: 'Суффикс -ыва- (непринуждённое действие)' },
+        { parts: ['рез', 'ану', 'ть'], target: 1, hint: 'Суффикс -ану- (внезапное действие)' },
+        { parts: ['при', 'танц', 'ов', 'ыва', 'ть'], target: 3, hint: 'Суффикс -ыва- (лёгкое действие)' },
+        { parts: ['руб', 'ану', 'ть'], target: 1, hint: 'Суффикс -ану- (сильное действие)' },
+        { parts: ['по', 'стук', 'ива', 'ть'], target: 2, hint: 'Суффикс -ива- (несильное действие)' },
+        { parts: ['крик', 'ану', 'ть'], target: 1, hint: 'Суффикс -ану- (громкое резкое действие)' }
+      ];
+
+      const list = document.getElementById('morpheme-list');
+      const resultDiv = document.getElementById('task-result');
+      const resetBtn = document.getElementById('reset-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      // Перемешиваем слова
+      wordsData.sort(() => Math.random() - 0.5);
+
+      let solvedCount = 0;
+      const totalRows = wordsData.length;
+      const isDone = localStorage.getItem('verbs_task3_done') === 'true';
+
+      wordsData.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'word-row' + (isDone ? ' solved' : '');
+
+        const box = document.createElement('div');
+        box.className = 'morphemes-box';
+
+        const badge = document.createElement('span');
+        badge.className = 'status-badge';
+        badge.textContent = isDone ? '✅ ' + item.hint : 'Выберите суффикс';
+
+        item.parts.forEach((part, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'morph-btn';
+          btn.textContent = part;
+
+          if (isDone) {
+            btn.disabled = true;
+            if (idx === item.target) btn.classList.add('correct');
+            else btn.style.opacity = '0.5';
+          }
+
+          btn.addEventListener('click', () => {
+            if (row.classList.contains('solved')) return;
+
+            if (idx === item.target) {
+              row.classList.add('solved');
+              btn.classList.add('correct');
+              badge.textContent = '✅ ' + item.hint;
+
+              box.querySelectorAll('.morph-btn').forEach(b => {
+                b.disabled = true;
+                if (b !== btn) b.style.opacity = '0.5';
+              });
+
+              solvedCount++;
+              if (solvedCount === totalRows) {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result-message success';
+                resultDiv.textContent = '🎉 Отлично! Вы точно определили суффиксы во всех словах.';
+                resetBtn.style.display = 'inline-block';
+                nextBtn.style.display = 'inline-block';
+                localStorage.setItem('verbs_task3_done', 'true');
+              }
+            } else {
+              btn.classList.add('wrong');
+              setTimeout(() => btn.classList.remove('wrong'), 400);
+            }
+          });
+
+          box.appendChild(btn);
+        });
+
+        row.appendChild(box);
+        row.appendChild(badge);
+        list.appendChild(row);
+      });
+
+      if (isDone) {
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result-message success';
+        resultDiv.textContent = '✅ Вы уже успешно выполнили это задание!';
+        resetBtn.style.display = 'inline-block';
+        nextBtn.style.display = 'inline-block';
+      }
+
+      resetBtn.addEventListener('click', () => {
+        localStorage.removeItem('verbs_task3_done');
+        location.reload();
+      });
+    });
+  </script>
+</body>
+</html>

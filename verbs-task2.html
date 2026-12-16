@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шаг 2: Существует или выдумка? — Глаголы</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .word-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .check-row {
+      background: #fff;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid #d0dae8;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: all 0.2s;
+    }
+    .check-row.solved {
+      background: #f4fbf6;
+      border-color: #137333;
+    }
+    .check-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .verb-label {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .choice-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .choice-btn {
+      padding: 10px 16px;
+      background: #f4f8fd;
+      border: 2px solid #d0dae8;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: #e3effc;
+      border-color: #4a7cbf;
+    }
+    .choice-btn.correct {
+      background: #e6f4ea;
+      border-color: #137333;
+      color: #137333;
+      font-weight: 600;
+    }
+    .choice-btn.wrong {
+      animation: shake 0.4s;
+      background: #fce8e6;
+      border-color: #c5221f;
+      color: #c5221f;
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .explanation {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #b7dec2;
+      font-size: 14px;
+      color: #137333;
+      display: none;
+    }
+    .check-row.solved .explanation {
+      display: block;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .btn-reset-custom {
+      display: inline-block;
+      padding: 10px 24px;
+      background: #fff;
+      color: #c5221f;
+      border: 1px solid #f5c2c0;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-reset-custom:hover {
+      background: #fce8e6;
+      border-color: #c5221f;
+    }
+	/* Стили для кнопок выбора */
+.choice-btn {
+  background-color: #4a7cbf;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin-left: 10px;
+}
+
+.choice-btn:hover {
+  background-color: #345f96;
+  transform: translateY(-1px);
+}
+
+.choice-btn.selected {
+  background-color: #137333;
+  box-shadow: 0 0 0 3px rgba(19, 115, 51, 0.35);
+}
+
+.choice-btn.wrong {
+  background-color: #c5221f;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Учебный ресурс: Экспрессивная сила русского суффикса</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="theory.html">Теория</a>
+    <a href="practice.html" class="active">Практика</a>
+  </nav>
+
+  <main>
+    <p><a href="practice-verbs.html" class="back-link">← Назад к шагам (Глаголы)</a></p>
+
+    <section class="task">
+      <h2>Шаг 2. Существует или выдумка?</h2>
+      <p><strong>Задание:</strong> Экспрессивные суффиксы сочетаются не со всеми глаголами. Определите, какие слова реально существуют в русском языке, а какие — искусственные ловушки.</p>
+
+      <div class="word-check-list" id="check-list">
+        <!-- Слово 1 -->
+        <div class="check-row" data-answer="real">
+          <div class="check-row-top">
+            <span class="verb-label">черкануть</span>
+            <div class="choice-btns">
+              <button type="button" class="choice-btn" data-choice="real">Есть в языке</button>
+              <button type="button" class="choice-btn" data-choice="fake">Слово-ловушка</button>
+            </div>
+          </div>
+          <div class="explanation">Верно! Разговорный глагол с суффиксом <strong>-ану-</strong>: быстро и небрежно написать пару строк.</div>
+        </div>
+
+        <!-- Слово 2 -->
+        <div class="check-row" data-answer="fake">
+          <div class="check-row-top">
+            <span class="verb-label">любануть</span>
+            <div class="choice-btns">
+              <button type="button" class="choice-btn" data-choice="real">Есть в языке</button>
+              <button type="button" class="choice-btn" data-choice="fake">Слово-ловушка</button>
+            </div>
+          </div>
+          <div class="explanation">Верно! Суффикс <strong>-ану-</strong> обозначает резкое физическое действие и не присоединяется к глаголам чувства.</div>
+        </div>
+
+        <!-- Слово 3 -->
+        <div class="check-row" data-answer="real">
+          <div class="check-row-top">
+            <span class="verb-label">почитывать</span>
+            <div class="choice-btns">
+              <button type="button" class="choice-btn" data-choice="real">Есть в языке</button>
+              <button type="button" class="choice-btn" data-choice="fake">Слово-ловушка</button>
+            </div>
+          </div>
+          <div class="explanation">Верно! Суффикс <strong>-ыва-</strong> передаёт неспешное, повторяющееся время от времени действие.</div>
+        </div>
+
+        <!-- Слово 4 -->
+        <div class="check-row" data-answer="fake">
+          <div class="check-row-top">
+            <span class="verb-label">посидывать</span>
+            <div class="choice-btns">
+              <button type="button" class="choice-btn" data-choice="real">Есть в языке</button>
+              <button type="button" class="choice-btn" data-choice="fake">Слово-ловушка</button>
+            </div>
+          </div>
+          <div class="explanation">Верно! Такого слова нет: перед суффиксом <strong>-ива-</strong> происходит чередование согласных — правильно <em>«посиживать»</em>.</div>
+        </div>
+
+        <!-- Слово 5 -->
+        <div class="check-row" data-answer="real">
+          <div class="check-row-top">
+            <span class="verb-label">рубануть</span>
+            <div class="choice-btns">
+              <button type="button" class="choice-btn" data-choice="real">Есть в языке</button>
+              <button type="button" class="choice-btn" data-choice="fake">Слово-ловушка</button>
+            </div>
+          </div>
+          <div class="explanation">Верно! Суффикс <strong>-ану-</strong> здесь передаёт сильное, резкое однократное действие.</div>
+        </div>
+
+        <!-- Слово 6 -->
+        <div class="check-row" data-answer="fake">
+          <div class="check-row-top">
+            <span class="verb-label">спануть</span>
+            <div class="choice-btns">
+              <button type="button" class="choice-btn" data-choice="real">Есть в языке</button>
+              <button type="button" class="choice-btn" data-choice="fake">Слово-ловушка</button>
+            </div>
+          </div>
+          <div class="explanation">Верно! Сон — это пассивное состояние, к нему нельзя добавить резкий суффикс <strong>-ану-</strong>.</div>
+        </div>
+
+        <!-- Слово 7 -->
+        <div class="check-row" data-answer="real">
+          <div class="check-row-top">
+            <span class="verb-label">помахивать</span>
+            <div class="choice-btns">
+              <button type="button" class="choice-btn" data-choice="real">Есть в языке</button>
+              <button type="button" class="choice-btn" data-choice="fake">Слово-ловушка</button>
+            </div>
+          </div>
+          <div class="explanation">Верно! Суффикс <strong>-ива-</strong> показывает лёгкое, непринуждённое повторяющееся движение.</div>
+        </div>
+
+        <!-- Слово 8 -->
+        <div class="check-row" data-answer="fake">
+          <div class="check-row-top">
+            <span class="verb-label">грустануть</span>
+            <div class="choice-btns">
+              <button type="button" class="choice-btn" data-choice="real">Есть в языке</button>
+              <button type="button" class="choice-btn" data-choice="fake">Слово-ловушка</button>
+            </div>
+          </div>
+          <div class="explanation">Верно! От глаголов эмоционального состояния форма с суффиксом <strong>-ану-</strong> не образуется.</div>
+        </div>
+      </div>
+
+      <div id="task-result" class="result-message" style="display: none; margin-top: 25px;"></div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <button type="button" class="btn-reset-custom" id="reset-btn" style="display: none;">Пройти заново</button>
+      </div>
+    </section>
+
+    <div class="bottom-nav" style="margin-top: 40px; display: flex; justify-content: space-between;">
+      <a href="verbs-task1.html" class="btn">← Назад к Шагу 1</a>
+      <a href="verbs-task3.html" class="btn" id="next-btn" style="display: none;">Далее →</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2027. Учебный ресурс по теме «Экспрессивные суффиксы».
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const rows = document.querySelectorAll('.check-row');
+	  const checkList = document.getElementById('check-list');
+      Array.from(rows).sort(() => Math.random() - 0.5).forEach(row => checkList.appendChild(row));
+      const resultDiv = document.getElementById('task-result');
+      const resetBtn = document.getElementById('reset-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      let solvedCount = 0;
+      const totalRows = rows.length;
+
+      // Восстановление прогресса
+      if (localStorage.getItem('verbs_task2_done') === 'true') {
+        rows.forEach(row => {
+          const correctAnswer = row.getAttribute('data-answer');
+          row.classList.add('solved');
+          row.querySelectorAll('.choice-btn').forEach(btn => {
+            btn.disabled = true;
+            if (btn.getAttribute('data-choice') === correctAnswer) {
+              btn.classList.add('correct');
+            } else {
+              btn.style.opacity = '0.45';
+            }
+          });
+        });
+
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result-message success';
+        resultText = '✅ Вы уже успешно выполнили это задание!';
+        resultDiv.textContent = resultText;
+        resetBtn.style.display = 'inline-block';
+        nextBtn.style.display = 'inline-block';
+        solvedCount = totalRows;
+      }
+
+      // Сброс
+      resetBtn.addEventListener('click', () => {
+        localStorage.removeItem('verbs_task2_done');
+        location.reload();
+      });
+
+      // Обработка нажатий
+      rows.forEach(row => {
+        const correctAnswer = row.getAttribute('data-answer');
+        const buttons = row.querySelectorAll('.choice-btn');
+
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (row.classList.contains('solved')) return;
+
+            const chosen = btn.getAttribute('data-choice');
+
+            if (chosen === correctAnswer) {
+              row.classList.add('solved');
+              btn.classList.add('correct');
+              buttons.forEach(b => {
+                b.disabled = true;
+                if (b !== btn) b.style.opacity = '0.45';
+              });
+
+              solvedCount++;
+
+              if (solvedCount === totalRows) {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result-message success';
+                resultDiv.textContent = '🎉 Отлично! Вы безошибочно отличили все реальные глаголы от слов-ловушек.';
+                resetBtn.style.display = 'inline-block';
+                nextBtn.style.display = 'inline-block';
+                localStorage.setItem('verbs_task2_done', 'true');
+              }
+            } else {
+              btn.classList.add('wrong');
+              setTimeout(() => {
+                btn.classList.remove('wrong');
+              }, 400);
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

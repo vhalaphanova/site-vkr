@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Итоговый тест: Экспрессивные суффиксы</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== Специфичные стили для теста (дополняют ваш style.css) ===== */
+    .progress-sticky {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      padding: 15px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 100;
+      border-bottom: 2px solid #e3ebf5;
+    }
+    .progress-bar-container {
+      background: #eaf1fa;
+      border-radius: 10px;
+      height: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      background: #4a7cbf;
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .stages {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      color: #777;
+    }
+    .stages span.active { color: #345f96; border-bottom: 2px solid #345f96; }
+
+    /* Стили для карточек заданий */
+    .task-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e3ebf5;
+    }
+    
+    /* 1.1 Tap-to-Assign */
+    .sort-container { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+    .bins-col { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 15px; }
+    .bin {
+      border: 2px dashed #b8cbe3;
+      border-radius: 8px;
+      padding: 15px;
+      min-height: 80px;
+      background: #f9fbff;
+      transition: all 0.2s;
+    }
+    .bin.drag-over { background: #e3effc; border-color: #4a7cbf; }
+    .bin-title { font-weight: 600; color: #345f96; margin-bottom: 10px; font-size: 15px; }
+    .bin-content { display: flex; flex-wrap: wrap; gap: 8px; }
+    
+    .card-pool { 
+      display: flex; flex-direction: column; gap: 10px; 
+      min-width: 250px; background: #f0f4fa; padding: 15px; border-radius: 8px;
+    }
+    .sort-card {
+      background: #fff;
+      border: 2px solid #4a7cbf;
+      border-radius: 6px;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .sort-card:hover { background: #eaf1fa; }
+    .sort-card.selected { background: #4a7cbf; color: #fff; border-color: #345f96; }
+    .sort-card.placed { border-color: #3a9d3a; background: #eef5ee; font-size: 14px; padding: 6px 10px; cursor: default; }
+
+    /* 1.2, 1.3, 2.2, 3.2, 3.3 - Выбор вариантов */
+    .options-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+    .opt-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 15px; border: 2px solid #d0dae8; border-radius: 8px;
+      cursor: pointer; transition: all 0.2s; background: #fff;
+    }
+    .opt-label:hover { border-color: #93c5fd; background: #f8fafc; }
+    .opt-label.selected { border-color: #4a7cbf; background: #eaf1fa; }
+    .opt-label input { margin-top: 4px; }
+
+    /* 2.1 Ранжирование */
+    .rank-slots { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+    .rank-slot {
+      display: flex; align-items: center; gap: 15px;
+      padding: 10px; border: 2px dashed #b8cbe3; border-radius: 8px;
+      min-height: 50px; background: #f9fbff;
+    }
+    .rank-slot.filled { border-style: solid; border-color: #4a7cbf; background: #fff; }
+    .rank-num { font-weight: bold; color: #4a7cbf; width: 25px; }
+    .rank-words-pool { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+    .rank-word {
+      padding: 8px 16px; background: #fff; border: 2px solid #4a7cbf;
+      border-radius: 6px; cursor: pointer; font-weight: 500;
+    }
+    .rank-word:hover { background: #eaf1fa; }
+
+    /* 2.3 Сопоставление */
+    .match-container { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+    .match-col { flex: 1; min-width: 250px; display: flex; flex-direction: column; gap: 10px; }
+    .match-item {
+      padding: 12px 15px; border: 2px solid #4a7cbf; border-radius: 8px;
+      cursor: pointer; background: #fff; font-weight: 500;
+    }
+    .match-item.selected { background: #dce8f7; border-color: #345f96; }
+    .match-item.matched { background: #eef5ee; border-color: #3a9d3a; cursor: default; }
+
+    /* 3.1 Клик по словам */
+    .text-clickable { line-height: 2; font-size: 17px; }
+    .clickable-word {
+      cursor: pointer; padding: 2px 4px; border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .clickable-word:hover { background: #eaf1fa; }
+    .clickable-word.selected { background: #cdeccd; border-bottom: 2px solid #3a9d3a; font-weight: 600; }
+
+    /* Итоговый экран */
+    #final-result {
+      display: none; background: #fff; padding: 30px; border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 25px; text-align: center;
+    }
+    .score-big { font-size: 48px; color: #345f96; font-weight: bold; margin: 20px 0; }
+    .breakdown { display: flex; justify-content: center; gap: 30px; margin-top: 20px; flex-wrap: wrap; }
+    .breakdown-item { background: #f7f9fc; padding: 15px 25px; border-radius: 8px; border: 1px solid #d0dae8; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Учебный ресурс: Экспрессивная сила русского суффикса</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="theory.html">Теория</a>
+    <a href="practice.html" class="active">Практика</a>
+  </nav>
+
+  <main>
+    <!-- Шапка с прогрессом -->
+    <div class="progress-sticky">
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="stages">
+        <span id="stage-noun" class="active">1. Существительные</span>
+        <span id="stage-adj">2. Прилагательные</span>
+        <span id="stage-verb">3. Глаголы</span>
+        <span style="margin-left: auto;" id="progress-text">0 / 9</span>
+      </div>
+    </div>
+
+    <!-- Блок 1: Существительные -->
+    <section>
+      <h2>Блок 1. Имя существительное</h2>
+      <p><em>Экспрессивные суффиксы существительных</em></p>
+
+      <!-- Задание 1.1 -->
+      <div class="task-card" id="task-1-1">
+        <h3>Задание 1.1. Сортировка</h3>
+        <p><strong>Инструкция:</strong> Распределите слова по группам в зависимости от того, какой оттенок придаёт слову экспрессивный суффикс. Нажмите на карточку, затем выберите нужную категорию. <strong>Обратите внимание: одна из корзин останется пустой — это нормально.</strong></p>
+        
+        <div class="sort-container">
+          <div class="card-pool" id="pool-1-1">
+            <!-- Слова вставляются через JS для рандома -->
+          </div>
+          <div class="bins-col" id="bins-1-1">
+            <!-- Корзины вставляются через JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Задание 1.2 -->
+      <div class="task-card" id="task-1-2">
+        <h3>Задание 1.2. «Ловушка»</h3>
+        <p><strong>Инструкция:</strong> Экспрессивные суффиксы не всегда выражают оценку — иногда они просто стали частью обычного, нейтрального слова. Выберите <strong>3 слова</strong>, в которых суффикс не несёт эмоциональной или оценочной окраски.</p>
+        <div class="options-grid" id="options-1-2">
+          <!-- Варианты через JS -->
+        </div>
+      </div>
+
+      <!-- Задание 1.3 -->
+      <div class="task-card" id="task-1-3">
+        <h3>Задание 1.3. Выбор оттенка</h3>
+        <p><strong>Инструкция:</strong> В каком предложении слово с экспрессивным суффиксом выражает не просто большой размер, а восхищение и положительную оценку говорящего?</p>
+        <div class="options-grid" id="options-1-3">
+          <!-- Варианты через JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 2: Прилагательные -->
+    <section>
+      <h2>Блок 2. Имя прилагательное</h2>
+      <p><em>Экспрессивные суффиксы прилагательных</em></p>
+
+      <!-- Задание 2.1 -->
+      <div class="task-card" id="task-2-1">
+        <h3>Задание 2.1. Шкала интенсивности</h3>
+        <p><strong>Инструкция:</strong> Выстройте однокоренные прилагательные по возрастанию степени признака — от самого слабого проявления к самому сильному. Нажимайте на слова по порядку.</p>
+        
+        <div class="rank-slots" id="rank-slots-2-1">
+          <div class="rank-slot" data-slot="1"><span class="rank-num">1</span> <span class="slot-content">Нажмите на слово ниже</span></div>
+          <div class="rank-slot" data-slot="2"><span class="rank-num">2</span> <span class="slot-content">Нажмите на слово ниже</span></div>
+          <div class="rank-slot" data-slot="3"><span class="rank-num">3</span> <span class="slot-content">Нажмите на слово ниже</span></div>
+        </div>
+        <div class="rank-words-pool" id="pool-2-1">
+          <!-- Слова через JS -->
+        </div>
+      </div>
+
+      <!-- Задание 2.2 -->
+      <div class="task-card" id="task-2-2">
+        <h3>Задание 2.2. Стилистический конструктор</h3>
+        <p><strong>Инструкция:</strong> Прочитайте ситуацию и выберите форму прилагательного, которая точнее всего передаёт нужную интонацию.</p>
+        <p><strong>Ситуация:</strong> Вы укутались в плед после зимней прогулки и с удовольствием говорите о горячем чае, желая подчеркнуть и высокую температуру, и свой эмоциональный комфорт.</p>
+        <p>«Как же приятно после мороза выпить _________ чаю!»</p>
+        <div class="options-grid" id="options-2-2">
+          <!-- Варианты через JS -->
+        </div>
+      </div>
+
+      <!-- Задание 2.3 -->
+      <div class="task-card" id="task-2-3">
+        <h3>Задание 2.3. Разграничение типов усиления</h3>
+        <p><strong>Инструкция:</strong> Соотнесите прилагательное с тем, как его экспрессивный суффикс усиливает признак.</p>
+        <div class="match-container" id="match-2-3">
+          <div class="match-col" id="match-left-2-3"></div>
+          <div class="match-col" id="match-right-2-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 3: Глаголы -->
+    <section>
+      <h2>Блок 3. Глагол</h2>
+      <p><em>Экспрессивные суффиксы глаголов</em></p>
+
+      <!-- Задание 3.1 -->
+      <div class="task-card" id="task-3-1">
+        <h3>Задание 3.1. «Детектор контекста»</h3>
+        <p><strong>Инструкция:</strong> Прочитайте предложения и выберите глаголы с экспрессивными суффиксами: в них суффикс не просто образует форму слова, а придаёт речи разговорную окраску — небрежность, повторяемость или резкость, неожиданность поступка. Внимательно: в некоторых предложениях есть глаголы с похожими суффиксами, но без такой окраски — их выбирать не нужно.</p>
+        <div id="text-3-1" class="text-clickable">
+          <!-- Текст с кликабельными словами через JS -->
+        </div>
+      </div>
+
+      <!-- Задание 3.2 -->
+      <div class="task-card" id="task-3-2">
+        <h3>Задание 3.2. Стилистический конструктор</h3>
+        <p><strong>Инструкция:</strong> Выберите вариант, который лучше всего подходит под описанную речевую задачу.</p>
+        <p><strong>Речевая задача:</strong> Вам нужно рассказать другу, что человек не просто сказал что-то, а выпалил это резко, неожиданно и грубовато, чтобы произвести эффект.</p>
+        <div class="options-grid" id="options-3-2">
+          <!-- Варианты через JS -->
+        </div>
+      </div>
+
+      <!-- Задание 3.3 -->
+      <div class="task-card" id="task-3-3">
+        <h3>Задание 3.3. Анализ функции</h3>
+        <p><strong>Инструкция:</strong> В каком варианте экспрессивный суффикс глагола используется как средство разговорной выразительности — не просто образует форму несовершенного вида, а придаёт речи непринуждённость, снисходительность, повторяемость? Выберите <strong>2 предложения</strong>.</p>
+        <div class="options-grid" id="options-3-3">
+          <!-- Варианты через JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Кнопка завершения -->
+    <div style="text-align: center; margin: 40px 0;">
+      <button id="finish-btn" style="font-size: 18px; padding: 12px 30px; border-radius: 8px;">Завершить тест</button>
+    </div>
+
+    <!-- Экран результатов -->
+    <div id="final-result">
+      <h2>Тест завершен!</h2>
+      <div class="score-big" id="final-score">0 / 9</div>
+      <div class="breakdown" id="final-breakdown">
+        <!-- Разбивка через JS -->
+      </div>
+      <button id="reset-all-btn" style="margin-top: 25px; background: #c5221f;">Пройти заново</button>
+    </div>
+  </main>
+
+  <footer>
+    © 2027. Учебный ресурс по теме «Экспрессивные суффиксы».
+  </footer>
+
+  <!-- Сюда будут подключаться скрипты (Часть 2, 3, 4) -->
+  <script>
+    // ==========================================
+// ЧАСТЬ 2: ДАННЫЕ ТЕСТА
+// ==========================================
+
+	const TEST_DATA = {
+	// --- БЛОК 1: СУЩЕСТВИТЕЛЬНЫЕ ---
+	task1_1: {
+    // Корзины: id, заголовок. 
+    // ВАЖНО: одна корзина (ласкательное без уменьшения) должна остаться пустой — это ловушка.
+    bins: [
+      { id: 'bin-size', title: 'Уменьшительное (только размер)' },
+      { id: 'bin-dim-caress', title: 'Уменьшительно-ласкательное' },
+      { id: 'bin-dim-pej', title: 'Уменьшительно-уничижительное' },
+      { id: 'bin-pej', title: 'Только уничижительное (без уменьшения)' },
+      { id: 'bin-caress', title: 'Только ласкательное (без уменьшения)' },
+      { id: 'bin-aug', title: 'Увеличительное' }
+    ],
+    // Карточки: текст, правильная корзина (binId)
+    cards: [
+      { id: 'c1', text: 'Узкая дорожка в лесу', binId: 'bin-size' },
+      { id: 'c2', text: 'Маленький домик на окраине', binId: 'bin-dim-caress' },
+      { id: 'c3', text: 'Моя милая мамочка', binId: 'bin-dim-caress' },
+      { id: 'c4', text: 'Дорогой мой дружочек', binId: 'bin-dim-caress' },
+      { id: 'c5', text: 'Эта комнатёшка совсем тесная', binId: 'bin-dim-pej' },
+      { id: 'c6', text: 'Эта певичка совсем не старалась', binId: 'bin-pej' },
+      { id: 'c7', text: 'У кота были огромные лапищи', binId: 'bin-aug' },
+      { id: 'c8', text: 'Намело сугробину выше крыши', binId: 'bin-aug' }
+    ]
+  },
+
+  task1_2: {
+    // Выбор 3 слов. correct: true — правильный ответ.
+    options: [
+      { id: 'o1', text: 'Дверная ручка', correct: true },
+      { id: 'o2', text: 'Маленькая ручка ребёнка', correct: false },
+      { id: 'o3', text: 'Чайный пакетик', correct: true },
+      { id: 'o4', text: 'Тёплый дождичек', correct: false },
+      { id: 'o5', text: 'Шариковая ручка', correct: true },
+      { id: 'o6', text: 'Сладкий кусочек', correct: false }
+    ],
+    maxSelect: 3
+  },
+
+  task1_3: {
+    options: [
+      { id: 'o1', text: 'На улице стояла невыносимая жарища.', correct: false },
+      { id: 'o2', text: 'Ну и голосище у этого певца — весь зал замер!', correct: true },
+      { id: 'o3', text: 'В его комнате было столько пылищи.', correct: false }
+    ]
+  },
+
+  // --- БЛОК 2: ПРИЛАГАТЕЛЬНЫЕ ---
+  task2_1: {
+    // Слова для ранжирования. Правильный порядок: heavy-lite -> heavy-neutral -> heavy-max
+    words: [
+      { id: 'w1', text: 'тяжеловатый', order: 1 },
+      { id: 'w2', text: 'тяжёлый', order: 2 },
+      { id: 'w3', text: 'тяжеленный', order: 3 }
+    ]
+  },
+
+  task2_2: {
+    options: [
+      { id: 'o1', text: 'горячеватого', correct: false },
+      { id: 'o2', text: 'горячего', correct: false },
+      { id: 'o3', text: 'горяченького', correct: true },
+      { id: 'o4', text: 'горячющего', correct: false }
+    ]
+  },
+
+  task2_3: {
+    // Пары: левая часть (прилагательное) и правая (описание оттенка)
+    left: [
+      { id: 'l1', text: 'Злющий (ветер)' },
+      { id: 'l2', text: 'Здоровенный (чемодан)' },
+      { id: 'l3', text: 'Светлёхонький (день)' },
+      { id: 'l4', text: 'Светловатый (оттенок)' }
+    ],
+    right: [
+      { id: 'r1', text: 'Максимальное усиление качества, разговорно-экспрессивное', matchId: 'l1' },
+      { id: 'r2', text: 'Усиление признака с оттенком массивности, впечатляющего масштаба', matchId: 'l2' },
+      { id: 'r3', text: 'Усиление качества вместе с ласковостью, теплотой', matchId: 'l3' },
+      { id: 'r4', text: 'Неполнота, слабая степень проявления признака', matchId: 'l4' }
+    ]
+  },
+
+  // --- БЛОК 3: ГЛАГОЛЫ ---
+  task3_1: {
+    // Предложения. Внутри текста есть слова, на которые можно кликать.
+    // wordId нужен для проверки. correct: true — экспрессивный суффикс.
+    sentences: [
+      {
+        id: 's1',
+        parts: [
+          { text: 'В общем я шёл, ', clickable: false },
+          { text: 'поглядывал', clickable: true, wordId: 'w1', correct: true },
+          { text: ' вокруг, глубоко дышал — и в конце концов, впервые за эти дни, немного расслабился.', clickable: false }
+        ]
+      },
+      {
+        id: 's2',
+        parts: [
+          { text: 'Андрей потянулся рукой под кровать за радиоприемником и вдруг вспомнил о новых бирюзово-черных символах на набережной, которые он ', clickable: false },
+          { text: 'переписывал', clickable: true, wordId: 'w2', correct: false },
+          { text: ' на маленький квадрат бумаги, казалось, вечность назад.', clickable: false }
+        ]
+      },
+      {
+        id: 's3',
+        parts: [
+          { text: '— Я фигурально. Вот чего он ', clickable: false },
+          { text: 'психанул', clickable: true, wordId: 'w3', correct: true },
+          { text: '? — Потому что ты его достала.', clickable: false }
+        ]
+      },
+      {
+        id: 's4',
+        parts: [
+          { text: 'Я ему ', clickable: false },
+          { text: 'рассказывала', clickable: true, wordId: 'w4', correct: false },
+          { text: ' о себе почти все, без утайки.', clickable: false }
+        ]
+      }
+    ]
+  },
+
+  task3_2: {
+    options: [
+      { id: 'o1', text: 'Он спокойно высказал своё мнение.', correct: false },
+      { id: 'o2', text: 'Он постоянно высказывал это мнение.', correct: false },
+      { id: 'o3', text: 'Он такое сказанул, что все замолчали.', correct: true }
+    ]
+  },
+
+  task3_3: {
+    // Выбор 2 предложений
+    options: [
+      { id: 'o1', text: 'Он неспешно попивал утренний кофе и листал новости.', correct: true },
+      { id: 'o2', text: 'Студент внимательно переписывал конспект лекции.', correct: false },
+      { id: 'o3', text: 'Старик сидел на завалинке и покуривал трубку.', correct: true },
+      { id: 'o4', text: 'Секретарь регулярно подписывал документы у директора.', correct: false }
+    ],
+    maxSelect: 2
+  },
+
+  // --- СПРАВКИ ДЛЯ ИТОГОВОГО ЭКРАНА ---
+  // Будут показываться после проверки, простым языком
+  feedbacks: {
+    '1.1': 'Экспрессивные суффиксы могут указывать только на размер (дорожка), на размер и ласку (домик), на размер и пренебрежение (комнатёшка), только на пренебрежение (певичка) или на большой размер (лапищи). Корзина «Только ласкательное» осталась пустой — таких слов в наборе не было.',
+    '1.2': 'Слова «ручка», «пакетик» и «ручка» (шариковая) потеряли свою экспрессивность и стали обычными нейтральными словами. А вот «дождичек», «кусочек» и «ручка ребёнка» до сих пор несут ласковый оттенок.',
+    '1.3': 'Слово «голосище» не просто говорит о громком голосе, а выражает восхищение. В остальных случаях («жарища», «пылища») экспрессивный суффикс передает недовольство или досаду.',
+    '2.1': 'Прилагательные выстроены по возрастанию признака: «тяжеловатый» (слабая степень) → «тяжёлый» (обычный) → «тяжеленный» (максимальная степень).',
+    '2.2': 'Форма «горяченького» не только говорит о температуре, но и передаёт ваше тёплое, ласковое отношение к чаю в этот момент.',
+    '2.3': 'Каждый экспрессивный суффикс прилагательного вносит свой оттенок: максимальное усиление (злющий), массивность (здоровенный), ласку (светлёхонький) или неполноту признака (светловатый).',
+    '3.1': 'Глагол «поглядывал» показывает действие «между делом», а «психанул» — резкую, внезапную эмоциональную реакцию. Слова «переписывал» и «рассказывала» только образуют форму несовершенного вида и экспрессии не несут.',
+    '3.2': 'Глагол «сказанул» с экспрессивным суффиксом точно передаёт резкость и неожиданность поступка, чего нет в нейтральных вариантах.',
+    '3.3': 'В предложениях про кофе и трубку суффикс придаёт действию оттенок непринуждённости и повторяемости «между делом». В остальных случаях он просто образует форму несовершенного вида.'
+  }
+};
+// ==========================================
+// ЧАСТЬ 3: ОТРИСОВКА И ИНТЕРАКТИВНОСТЬ
+// ==========================================
+
+// --- Вспомогательные функции ---
+// Перемешивание массива (для рандома)
+function shuffle(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// Обновление прогресс-бара
+function updateProgress() {
+  const answeredTasks = document.querySelectorAll('.task-card.answered').length;
+  const totalTasks = 9;
+  
+  // Полоска
+  const percent = (answeredTasks / totalTasks) * 100;
+  document.getElementById('progress-fill').style.width = percent + '%';
+  
+  // Текст "X / 9"
+  document.getElementById('progress-text').textContent = `${answeredTasks} / ${totalTasks}`;
+
+  // Подсветка этапов
+  const stageNoun = document.getElementById('stage-noun');
+  const stageAdj = document.getElementById('stage-adj');
+  const stageVerb = document.getElementById('stage-verb');
+
+  if (answeredTasks <= 3) {
+    stageNoun.classList.add('active'); stageAdj.classList.remove('active'); stageVerb.classList.remove('active');
+  } else if (answeredTasks > 3 && answeredTasks <= 6) {
+    stageNoun.classList.remove('active'); stageAdj.classList.add('active'); stageVerb.classList.remove('active');
+  } else if (answeredTasks > 6) {
+    stageNoun.classList.remove('active'); stageAdj.classList.remove('active'); stageVerb.classList.add('active');
+  }
+}
+
+// Проверка, заполнено ли задание (для прогресса)
+function markTaskAnswered(taskId) {
+  const taskEl = document.getElementById(taskId);
+  if (taskEl) {
+    taskEl.classList.add('answered');
+    updateProgress();
+  }
+}
+
+// ==========================================
+// 1.1 Tap-to-Assign (Сортировка)
+// ==========================================
+function renderTask1_1() {
+  const pool = document.getElementById('pool-1-1');
+  const binsCol = document.getElementById('bins-1-1');
+  const data = TEST_DATA.task1_1;
+
+  // Переменная для хранения выбранной карточки
+  window.selectedCardId_1_1 = null;
+
+  // Рисуем корзины
+  data.bins.forEach(bin => {
+    const binEl = document.createElement('div');
+    binEl.className = 'bin';
+    binEl.dataset.binId = bin.id;
+    binEl.innerHTML = `
+      <div class="bin-title">${bin.title}</div>
+      <div class="bin-content" id="content-${bin.id}"></div>
+    `;
+    binsCol.appendChild(binEl);
+
+    // Клик по корзине (чтобы положить туда выбранную карточку)
+    binEl.addEventListener('click', () => {
+      if (!window.selectedCardId_1_1) return; // Ничего не выбрано
+      
+      const cardEl = document.querySelector(`.sort-card[data-id="${window.selectedCardId_1_1}"]`);
+      if (cardEl && !cardEl.classList.contains('placed')) {
+        // Перемещаем карточку в корзину
+        const targetContent = document.getElementById(`content-${bin.id}`);
+        cardEl.classList.remove('selected');
+        cardEl.classList.add('placed');
+        cardEl.dataset.placedIn = bin.id; // Запоминаем, куда положили
+        targetContent.appendChild(cardEl);
+        
+        window.selectedCardId_1_1 = null; // Сбрасываем выбор
+        
+        // Проверяем, все ли карточки разложены
+        if (document.querySelectorAll('.sort-card.placed').length === data.cards.length) {
+          markTaskAnswered('task-1-1');
+        }
+      }
+    });
+  });
+
+  // Рисуем карточки в пуле (рандомизация)
+  const shuffledCards = shuffle(data.cards);
+  shuffledCards.forEach(card => {
+    const cardEl = document.createElement('div');
+    cardEl.className = 'sort-card';
+    cardEl.textContent = card.text;
+    cardEl.dataset.id = card.id;
+    
+    cardEl.addEventListener('click', (e) => {
+      e.stopPropagation(); // Чтобы клик не улетал в корзину
+      if (cardEl.classList.contains('placed')) return; // Уже в корзине
+
+      // Снимаем выделение с других
+      document.querySelectorAll('.sort-card.selected').forEach(el => el.classList.remove('selected'));
+      
+      // Выделяем текущую
+      cardEl.classList.add('selected');
+      window.selectedCardId_1_1 = card.id;
+    });
+    
+    pool.appendChild(cardEl);
+  });
+}
+
+// ==========================================
+// 1.2, 1.3, 2.2, 3.2 (Одиночный или множественный выбор)
+// ==========================================
+function renderChoiceTask(taskId, containerId, options, maxSelect = 1) {
+  const container = document.getElementById(containerId);
+  const shuffledOptions = shuffle(options);
+  
+  // Храним выбранные ID
+  window.userAnswers = window.userAnswers || {};
+  window.userAnswers[taskId] = [];
+
+  shuffledOptions.forEach(opt => {
+    const label = document.createElement('label');
+    label.className = 'opt-label';
+    
+    const input = document.createElement('input');
+    // Если одиночный выбор — radio, если множественный — checkbox
+    input.type = maxSelect === 1 ? 'radio' : 'checkbox';
+    input.name = taskId;
+    input.value = opt.id;
+    
+    const span = document.createElement('span');
+    span.textContent = opt.text;
+    
+    label.appendChild(input);
+    label.appendChild(span);
+    
+    input.addEventListener('change', () => {
+      // Логика ограничения выбора
+      if (maxSelect === 1) {
+        // Снимаем выделение со всех остальных
+        container.querySelectorAll('.opt-label').forEach(l => l.classList.remove('selected'));
+        label.classList.add('selected');
+        window.userAnswers[taskId] = [opt.id];
+        markTaskAnswered(taskId);
+      } else {
+        // Множественный выбор
+        const selectedInputs = container.querySelectorAll('input:checked');
+        if (selectedInputs.length > maxSelect) {
+          input.checked = false; // Отменяем выбор, если превысили лимит
+          label.classList.remove('selected');
+        } else {
+          label.classList.toggle('selected', input.checked);
+        }
+        
+        // Записываем выбранные
+        window.userAnswers[taskId] = Array.from(selectedInputs).map(inp => inp.value);
+        
+        // Помечаем как отвеченное, если выбрано ровно maxSelect
+        if (window.userAnswers[taskId].length === maxSelect) {
+          markTaskAnswered(taskId);
+        } else {
+          document.getElementById(taskId).classList.remove('answered');
+          updateProgress();
+        }
+      }
+    });
+    
+    container.appendChild(label);
+  });
+}
+
+// ==========================================
+// 2.1 Ранжирование (Слоты)
+// ==========================================
+function renderTask2_1() {
+  const pool = document.getElementById('pool-2-1');
+  const data = TEST_DATA.task2_1;
+  
+  // Перемешиваем слова
+  const shuffledWords = shuffle(data.words);
+  
+  // Храним ответы: [id слова в слоте 1, id в слоте 2, id в слоте 3]
+  window.userAnswers = window.userAnswers || {};
+  window.userAnswers['task-2-1'] = [null, null, null];
+
+  // Рисуем слова
+  shuffledWords.forEach(word => {
+    const wordEl = document.createElement('div');
+    wordEl.className = 'rank-word';
+    wordEl.textContent = word.text;
+    wordEl.dataset.id = word.id;
+    
+    wordEl.addEventListener('click', () => {
+      if (wordEl.classList.contains('used')) return;
+      
+      // Ищем первый пустой слот
+      const slots = document.querySelectorAll('#rank-slots-2-1 .rank-slot');
+      let placed = false;
+      
+      for (let i = 0; i < slots.length; i++) {
+        const slot = slots[i];
+        if (!slot.classList.contains('filled')) {
+          // Заполняем слот
+          slot.classList.add('filled');
+          slot.querySelector('.slot-content').textContent = word.text;
+          slot.dataset.wordId = word.id;
+          
+          // Прячем слово из пула (или помечаем)
+          wordEl.classList.add('used');
+          wordEl.style.opacity = '0.3';
+          wordEl.style.pointerEvents = 'none';
+          
+          // Записываем ответ
+          window.userAnswers['task-2-1'][i] = word.id;
+          
+          placed = true;
+          break;
+        }
+      }
+      
+      // Если все слоты заполнены
+      if (window.userAnswers['task-2-1'].every(id => id !== null)) {
+        markTaskAnswered('task-2-1');
+      }
+    });
+    
+    pool.appendChild(wordEl);
+  });
+
+  // Возможность очистить слот по клику (чтобы исправить)
+  document.querySelectorAll('#rank-slots-2-1 .rank-slot').forEach((slot, index) => {
+    slot.addEventListener('click', () => {
+      if (slot.classList.contains('filled')) {
+        const wordId = slot.dataset.wordId;
+        // Возвращаем слово в пул
+        const wordEl = document.querySelector(`.rank-word[data-id="${wordId}"]`);
+        if (wordEl) {
+          wordEl.classList.remove('used');
+          wordEl.style.opacity = '1';
+          wordEl.style.pointerEvents = 'auto';
+        }
+        // Очищаем слот
+        slot.classList.remove('filled');
+        slot.querySelector('.slot-content').textContent = 'Нажмите на слово ниже';
+        slot.dataset.wordId = '';
+        
+        // Очищаем ответ
+        window.userAnswers['task-2-1'][index] = null;
+        document.getElementById('task-2-1').classList.remove('answered');
+        updateProgress();
+      }
+    });
+  });
+}
+
+// ==========================================
+// 2.3 Сопоставление (Match) - БЕЗ МГНОВЕННОЙ ПРОВЕРКИ
+// ==========================================
+function renderTask2_3() {
+  const leftCol = document.getElementById('match-left-2-3');
+  const rightCol = document.getElementById('match-right-2-3');
+  const data = TEST_DATA.task2_3;
+
+  // Очищаем контейнеры на случай перезапуска
+  leftCol.innerHTML = '';
+  rightCol.innerHTML = '';
+
+  window.userAnswers = window.userAnswers || {};
+  // Будем хранить ответы как объект: { 'l1': 'r1', 'l2': 'r2' ... }
+  // Но так как мы перемешиваем правую колонку, привязка идет по ID правого элемента
+  window.userAnswers['task-2-3'] = {}; 
+  
+  let selectedLeftId = null;
+  let selectedLeftEl = null;
+  let selectedRightEl = null;
+
+  // Рисуем левую колонку
+  shuffle(data.left).forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.textContent = item.text;
+    el.dataset.id = item.id;
+    
+    el.addEventListener('click', () => {
+      // Если уже есть связь, снимаем её (чтобы можно было переиграть)
+      if (window.userAnswers['task-2-3'][item.id]) {
+        const pairedRightId = window.userAnswers['task-2-3'][item.id];
+        const rightEl = document.querySelector(`#match-right-2-3 .match-item[data-id="${pairedRightId}"]`);
+        if (rightEl) {
+           rightEl.classList.remove('matched');
+           rightEl.textContent = rightEl.dataset.originalText; // Возвращаем текст
+        }
+        delete window.userAnswers['task-2-3'][item.id];
+        el.classList.remove('matched');
+        updateMatchStatus();
+        return;
+      }
+
+      // Выделяем левую часть
+      document.querySelectorAll('#match-left-2-3 .match-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedLeftId = item.id;
+      selectedLeftEl = el;
+    });
+    
+    leftCol.appendChild(el);
+  });
+
+  // Рисуем правую колонку
+  shuffle(data.right).forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.textContent = item.text;
+    el.dataset.id = item.id;
+    el.dataset.matchId = item.matchId; // Правильный ID левой части
+    el.dataset.originalText = item.text; // Запоминаем текст
+    
+    el.addEventListener('click', () => {
+      // Если элемент уже привязан к левой части, отвязываем его
+      if (el.classList.contains('matched')) {
+        const leftId = Object.keys(window.userAnswers['task-2-3']).find(key => window.userAnswers['task-2-3'][key] === item.id);
+        if (leftId) {
+          const leftEl = document.querySelector(`#match-left-2-3 .match-item[data-id="${leftId}"]`);
+          if (leftEl) leftEl.classList.remove('matched');
+          delete window.userAnswers['task-2-3'][leftId];
+        }
+        el.classList.remove('matched');
+        el.textContent = el.dataset.originalText;
+        updateMatchStatus();
+        return;
+      }
+
+      if (!selectedLeftId) return; // Сначала надо выбрать левую часть
+      
+      // Связываем левую и правую часть (визуально)
+      el.classList.add('matched');
+      el.textContent = `↔ ${el.dataset.originalText}`; // Просто показываем, что связь есть
+      
+      if (selectedLeftEl) {
+        selectedLeftEl.classList.add('matched');
+        selectedLeftEl.classList.remove('selected');
+      }
+      
+      // Записываем ответ (не проверяя его!)
+      window.userAnswers['task-2-3'][selectedLeftId] = item.id;
+      
+      // Сбрасываем выбор
+      selectedLeftId = null;
+      selectedLeftEl = null;
+      
+      updateMatchStatus();
+    });
+    
+    rightCol.appendChild(el);
+  });
+
+  // Проверяем, все ли 4 пары составлены, чтобы отметить задание выполненным
+  function updateMatchStatus() {
+    const answersCount = Object.keys(window.userAnswers['task-2-3']).length;
+    const taskEl = document.getElementById('task-2-3');
+    if (answersCount === 4) {
+      markTaskAnswered('task-2-3');
+    } else {
+      taskEl.classList.remove('answered');
+      updateProgress();
+    }
+  }
+}
+
+// ==========================================
+// 3.1 Клик по словам в тексте
+// ==========================================
+function renderTask3_1() {
+  const container = document.getElementById('text-3-1');
+  const data = TEST_DATA.task3_1;
+
+  window.userAnswers = window.userAnswers || {};
+  window.userAnswers['task-3-1'] = [];
+
+  data.sentences.forEach(sentence => {
+    const p = document.createElement('p');
+    
+    sentence.parts.forEach(part => {
+      if (part.clickable) {
+        const span = document.createElement('span');
+        span.className = 'clickable-word';
+        span.textContent = part.text;
+        span.dataset.wordId = part.wordId;
+        
+        span.addEventListener('click', () => {
+          span.classList.toggle('selected');
+          
+          const isSelected = span.classList.contains('selected');
+          const wordId = part.wordId;
+          
+          if (isSelected) {
+            window.userAnswers['task-3-1'].push(wordId);
+          } else {
+            window.userAnswers['task-3-1'] = window.userAnswers['task-3-1'].filter(id => id !== wordId);
+          }
+          
+          // Помечаем, если выбрано 2 слова
+          if (window.userAnswers['task-3-1'].length === 2) {
+             markTaskAnswered('task-3-1');
+          } else {
+             document.getElementById('task-3-1').classList.remove('answered');
+             updateProgress();
+          }
+        });
+        
+        p.appendChild(span);
+      } else {
+        p.appendChild(document.createTextNode(part.text));
+      }
+    });
+    
+    container.appendChild(p);
+  });
+}
+
+// ==========================================
+// ЗАПУСК ВСЕХ ЗАДАНИЙ
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  // 1.1
+  renderTask1_1();
+  
+  // 1.2 (выбор 3 вариантов)
+  renderChoiceTask('task-1-2', 'options-1-2', TEST_DATA.task1_2.options, 3);
+  
+  // 1.3 (одиночный выбор)
+  renderChoiceTask('task-1-3', 'options-1-3', TEST_DATA.task1_3.options, 1);
+  
+  // 2.1 (ранжирование)
+  renderTask2_1();
+  
+  // 2.2 (одиночный выбор)
+  renderChoiceTask('task-2-2', 'options-2-2', TEST_DATA.task2_2.options, 1);
+  
+  // 2.3 (сопоставление)
+  renderTask2_3();
+  
+  // 3.1 (клик по словам)
+  renderTask3_1();
+  
+  // 3.2 (одиночный выбор)
+  renderChoiceTask('task-3-2', 'options-3-2', TEST_DATA.task3_2.options, 1);
+  
+  // 3.3 (выбор 2 вариантов)
+  renderChoiceTask('task-3-3', 'options-3-3', TEST_DATA.task3_3.options, 2);
+});
+// ==========================================
+// ЧАСТЬ 4: ПРОВЕРКА РЕЗУЛЬТАТОВ И ИТОГИ
+// ==========================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  const finishBtn = document.getElementById('finish-btn');
+  const resultScreen = document.getElementById('final-result');
+  const resetBtn = document.getElementById('reset-all-btn');
+  const mainContent = document.querySelectorAll('main > section, main > .progress-sticky, main > div[style*="text-align: center"]');
+
+  finishBtn.addEventListener('click', () => {
+    // 1. Проверяем, на все ли задания даны ответы (опционально)
+    // Если хотим строго, чтобы нельзя было завершить с пустыми ответами, можно раскомментировать:
+    /*
+    const unanswered = document.querySelectorAll('.task-card:not(.answered)');
+    if (unanswered.length > 0) {
+      alert('Пожалуйста, выполните все задания перед завершением теста!');
+      return;
+    }
+    */
+
+    // 2. Собираем результаты
+    let score = { nouns: 0, adjectives: 0, verbs: 0 };
+    let maxScores = { nouns: 3, adjectives: 3, verbs: 3 }; // В каждом блоке по 3 задания
+
+    // --- ПРОВЕРКА БЛОКА 1 (СУЩЕСТВИТЕЛЬНЫЕ) ---
+    // 1.1
+    let task1_1_correct = true;
+    const placedCards = document.querySelectorAll('.sort-card.placed');
+    placedCards.forEach(card => {
+      const cardId = card.dataset.id;
+      const placedIn = card.dataset.placedIn;
+      const correctBin = TEST_DATA.task1_1.cards.find(c => c.id === cardId).binId;
+      if (placedIn !== correctBin) task1_1_correct = false;
+    });
+    // Если карточки остались в пуле, это тоже ошибка
+    if (document.querySelectorAll('#pool-1-1 .sort-card').length > 0) task1_1_correct = false;
+    
+    if (task1_1_correct) score.nouns++;
+
+    // 1.2
+    const ans1_2 = window.userAnswers['task-1-2'] || [];
+    // Правильные ответы для 1.2: o1, o3, o5
+    const correct1_2 = ['o1', 'o3', 'o5'];
+    const is1_2Correct = ans1_2.length === 3 && correct1_2.every(id => ans1_2.includes(id));
+    if (is1_2Correct) score.nouns++;
+
+    // 1.3
+    const ans1_3 = window.userAnswers['task-1-3'] || [];
+    if (ans1_3[0] === 'o2') score.nouns++; // o2 - "Ну и голосище..."
+
+    // --- ПРОВЕРКА БЛОКА 2 (ПРИЛАГАТЕЛЬНЫЕ) ---
+    // 2.1
+    const ans2_1 = window.userAnswers['task-2-1'] || [];
+    // Правильный порядок ID: w1 (тяжеловатый), w2 (тяжёлый), w3 (тяжеленный)
+    const is2_1Correct = ans2_1[0] === 'w1' && ans2_1[1] === 'w2' && ans2_1[2] === 'w3';
+    if (is2_1Correct) score.adjectives++;
+
+    // 2.2
+    const ans2_2 = window.userAnswers['task-2-2'] || [];
+    if (ans2_2[0] === 'o3') score.adjectives++; // o3 - "горяченького"
+
+    // 2.3
+    // В window.userAnswers['task-2-3'] лежит объект { leftId: rightId }
+    const ans2_3 = window.userAnswers['task-2-3'] || {};
+    const correct2_3 = { 'l1': 'r1', 'l2': 'r2', 'l3': 'r3', 'l4': 'r4' };
+    let is2_3Correct = Object.keys(correct2_3).length === Object.keys(ans2_3).length;
+    if (is2_3Correct) {
+      for (let key in correct2_3) {
+        if (ans2_3[key] !== correct2_3[key]) {
+          is2_3Correct = false;
+          break;
+        }
+      }
+    }
+    if (is2_3Correct) score.adjectives++;
+
+    // --- ПРОВЕРКА БЛОКА 3 (ГЛАГОЛЫ) ---
+    // 3.1
+    const ans3_1 = window.userAnswers['task-3-1'] || [];
+    // Правильные: w1 (поглядывал), w3 (психанул)
+    const is3_1Correct = ans3_1.length === 2 && ans3_1.includes('w1') && ans3_1.includes('w3');
+    if (is3_1Correct) score.verbs++;
+
+    // 3.2
+    const ans3_2 = window.userAnswers['task-3-2'] || [];
+    if (ans3_2[0] === 'o3') score.verbs++; // o3 - "сказанул"
+
+    // 3.3
+    const ans3_3 = window.userAnswers['task-3-3'] || [];
+    const correct3_3 = ['o1', 'o3'];
+    const is3_3Correct = ans3_3.length === 2 && correct3_3.every(id => ans3_3.includes(id));
+    if (is3_3Correct) score.verbs++;
+
+
+    // 3. Считаем общий итог
+    const totalScore = score.nouns + score.adjectives + score.verbs;
+    const maxTotal = maxScores.nouns + maxScores.adjectives + maxScores.verbs;
+
+    // 4. Показываем итоговый экран
+    // Скрываем всё, кроме итогового экрана
+    document.querySelectorAll('main > section, main > .progress-sticky, main > div[style*="text-align: center"]').forEach(el => el.style.display = 'none');
+    resultScreen.style.display = 'block';
+    
+    // Заполняем общий балл
+    document.getElementById('final-score').textContent = `${totalScore} / ${maxTotal}`;
+
+    // Заполняем разбивку по частям речи
+    const breakdown = document.getElementById('final-breakdown');
+    breakdown.innerHTML = `
+      <div class="breakdown-item">
+        <h4>Существительные</h4>
+        <div style="font-size: 24px; font-weight: bold; color: ${score.nouns === maxScores.nouns ? '#137333' : '#c5221f'};">
+          ${score.nouns} / ${maxScores.nouns}
+        </div>
+        <p style="font-size: 13px; color: #666; margin-top: 5px;">${Math.round((score.nouns/maxScores.nouns)*100)}%</p>
+      </div>
+      <div class="breakdown-item">
+        <h4>Прилагательные</h4>
+        <div style="font-size: 24px; font-weight: bold; color: ${score.adjectives === maxScores.adjectives ? '#137333' : '#c5221f'};">
+          ${score.adjectives} / ${maxScores.adjectives}
+        </div>
+        <p style="font-size: 13px; color: #666; margin-top: 5px;">${Math.round((score.adjectives/maxScores.adjectives)*100)}%</p>
+      </div>
+      <div class="breakdown-item">
+        <h4>Глаголы</h4>
+        <div style="font-size: 24px; font-weight: bold; color: ${score.verbs === maxScores.verbs ? '#137333' : '#c5221f'};">
+          ${score.verbs} / ${maxScores.verbs}
+        </div>
+        <p style="font-size: 13px; color: #666; margin-top: 5px;">${Math.round((score.verbs/maxScores.verbs)*100)}%</p>
+      </div>
+    `;
+
+    // Опционально: можно вывести краткие справки под разбивкой
+    // (если нужно, раскомментируйте этот блок)
+    /*
+    let feedbackHtml = '<div style="text-align: left; margin-top: 30px; background: #f7f9fc; padding: 20px; border-radius: 8px; border: 1px solid #d0dae8;">';
+    feedbackHtml += '<h3>Разбор заданий:</h3>';
+    for (let key in TEST_DATA.feedbacks) {
+      feedbackHtml += `<p><strong>Задание ${key}:</strong> ${TEST_DATA.feedbacks[key]}</p>`;
+    }
+    feedbackHtml += '</div>';
+    breakdown.insertAdjacentHTML('afterend', feedbackHtml);
+    */
+
+    // 5. Прокручиваем наверх, чтобы увидеть результат
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Кнопка "Пройти заново"
+  resetBtn.addEventListener('click', () => {
+    location.reload(); // Самый надежный способ сбросить всё
+  });
+});
+  </script>
+</body>
+</html>

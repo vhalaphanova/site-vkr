@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 1: Найди лишнее</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .row-container {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 10px;
+      border: 1px solid #d0dae8;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .word-card {
+      flex: 1 1 120px;
+      padding: 12px;
+      text-align: center;
+      background: #f4f8fd;
+      border: 2px solid #d0dae8;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .word-card:hover {
+      background: #e3effc;
+      border-color: #4a7cbf;
+    }
+    .word-card.correct {
+      background: #e6f4ea;
+      border-color: #137333;
+      color: #137333;
+      box-shadow: 0 0 10px rgba(19, 115, 51, 0.2);
+      cursor: default;
+    }
+    .word-card.wrong {
+      animation: shake 0.4s;
+      background: #fce8e6;
+      border-color: #c5221f;
+      color: #c5221f;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Учебный ресурс: Экспрессивная сила русского суффикса</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="theory.html">Теория</a>
+    <a href="practice.html" class="active">Практика</a>
+  </nav>
+
+  <main>
+    <p><a href="practice-adjectives.html" class="back-link">← Назад к шагам (Прилагательные)</a></p>
+
+    <section class="task">
+      <h2>Шаг 1. Найди лишнее</h2>
+      <p><strong>Задание:</strong> В каждом ряду найдите «лишнее» слово, которое по степени проявления признака или оттенку не подходит к остальным трем. Нажмите на него.</p>
+
+
+
+      <!-- Ряд 1: Слабая степень (-оват-) vs Сильная (-ущ-) -->
+      <div class="row-container" data-correct="word4">
+        <div class="word-card" data-id="word1">красноватый</div>
+        <div class="word-card" data-id="word2">скучноватый</div>
+        <div class="word-card" data-id="word3">слабоватый</div>
+        <div class="word-card" data-id="word4">большущий</div>
+      </div>
+
+      <!-- Ряд 2: Ласкательные (-еньк-) vs Сильная (-енн-) -->
+      <div class="row-container" data-correct="word3">
+        <div class="word-card" data-id="word1">синенький</div>
+        <div class="word-card" data-id="word2">светленький</div>
+        <div class="word-card" data-id="word3">здоровенный</div>
+        <div class="word-card" data-id="word4">молоденький</div>
+      </div>
+
+      <!-- Ряд 3: Сильная степень (-енн-) vs Слабая (-оват-) -->
+      <div class="row-container" data-correct="word2">
+        <div class="word-card" data-id="word1">толстенный</div>
+        <div class="word-card" data-id="word2">сладковатый</div>
+        <div class="word-card" data-id="word3">широченный</div>
+        <div class="word-card" data-id="word4">страшенный</div>
+      </div>
+
+      <!-- Ряд 4: Усиленная ласкательность (-охоньк-) vs Нейтральное/ласкательное -->
+      <div class="row-container" data-correct="word4">
+        <div class="word-card" data-id="word1">новёхонький</div>
+        <div class="word-card" data-id="word2">здоровёхонький</div>
+        <div class="word-card" data-id="word3">сладёхонький</div>
+        <div class="word-card" data-id="word4">синенький</div>
+      </div>
+
+      <!-- Ряд 5: Сильная степень (-ущ-) vs Ласкательные (-еньк-) -->
+      <div class="row-container" data-correct="word4">
+        <div class="word-card" data-id="word1">хитрющий</div>
+        <div class="word-card" data-id="word2">жаднющий</div>
+        <div class="word-card" data-id="word3">грязнющий</div>
+        <div class="word-card" data-id="word4">кругленький</div>
+      </div>
+
+           <!-- Ряд 6: Слабая степень (-еват-/-оват-) vs Сильная (-ущ-) -->
+      <div class="row-container" data-correct="word2">
+        <div class="word-card" data-id="word1">синеватый</div>
+        <div class="word-card" data-id="word2">умнющий</div>
+        <div class="word-card" data-id="word3">рыжеватый</div>
+        <div class="word-card" data-id="word4">глуповатый</div>
+      </div>
+
+      <!-- Ряд 7: Усиленная ласкательность (-охоньк-/-ёхоньк-) vs Слабая (-оват-) -->
+      <div class="row-container" data-correct="word4">
+        <div class="word-card" data-id="word1">полнёхонький</div>
+        <div class="word-card" data-id="word2">скорёхонький</div>
+        <div class="word-card" data-id="word3">белёхонький</div>
+        <div class="word-card" data-id="word4">узковатый</div>
+      </div>
+
+      <!-- Ряд 8: Ласкательные (-еньк-) vs Сильная (-ющ-) -->
+      <div class="row-container" data-correct="word2">
+        <div class="word-card" data-id="word1">умненький</div>
+        <div class="word-card" data-id="word2">длиннющий</div>
+        <div class="word-card" data-id="word3">хитренький</div>
+        <div class="word-card" data-id="word4">веселенький</div>
+      </div>
+
+
+      
+      <div id="task-result" class="result-message" style="display: none; margin-top: 30px;"></div>
+	  <div style="margin-top: 20px; text-align: center;">
+        <button id="reset-btn" class="btn" style="background: #fce8e6; color: #c5221f; border: 1px solid #c5221f; display: none;">Пройти заново</button>
+      </div>
+    </section>
+
+           <div class="bottom-nav" style="margin-top: 40px; display: flex; justify-content: space-between;">
+      <a href="adj-task1.html" class="btn">← Назад к Шагу 1</a>
+      <a href="#" class="btn" id="next-btn" style="display: none;">Далее →</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2027. Учебный ресурс по теме «Экспрессивные суффиксы».
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const rows = document.querySelectorAll('.row-container');
+      const nextBtn = document.getElementById('next-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const resultDiv = document.getElementById('task-result');
+      
+      let completedRows = 0;
+      const totalRows = rows.length;
+
+      // Восстановление состояния
+      if (localStorage.getItem('adj_task1_done') === 'true') {
+        rows.forEach(row => {
+          const correctId = row.getAttribute('data-correct');
+          const correctWord = row.querySelector(`[data-id="${correctId}"]`);
+          if (correctWord) correctWord.classList.add('correct');
+          row.querySelectorAll('.word-card').forEach(w => {
+            w.style.pointerEvents = 'none';
+            if (w !== correctWord) w.style.opacity = '0.5';
+          });
+        });
+        
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result-message success';
+        resultDiv.innerText = '✅ Вы уже успешно выполнили это задание!';
+        nextBtn.style.display = 'inline-block';
+        resetBtn.style.display = 'inline-block';
+        completedRows = totalRows;
+      }
+
+      // Сброс прогресса
+      resetBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('adj_task1_done');
+        location.reload();
+      });
+
+      // Обработка кликов
+      rows.forEach(row => {
+        const words = row.querySelectorAll('.word-card');
+        const correctId = row.getAttribute('data-correct');
+        let rowCompleted = false;
+
+        words.forEach(word => {
+          word.addEventListener('click', () => {
+            if (rowCompleted || word.classList.contains('correct')) return;
+
+            const wordId = word.getAttribute('data-id');
+
+            if (wordId === correctId) {
+              word.classList.add('correct');
+              rowCompleted = true;
+              completedRows++;
+
+              words.forEach(w => {
+                w.style.pointerEvents = 'none';
+                if (w !== word) w.style.opacity = '0.5';
+              });
+
+              if (completedRows === totalRows) {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result-message success';
+                resultDiv.innerText = '🎉 Отлично! Вы правильно определили лишние слова во всех 8 рядах.';
+                nextBtn.style.display = 'inline-block';
+                resetBtn.style.display = 'inline-block';
+                localStorage.setItem('adj_task1_done', 'true');
+              }
+            } else {
+              word.classList.add('wrong');
+              setTimeout(() => {
+                word.classList.remove('wrong');
+              }, 500);
+            }
+          });
+        });
+      });
+    });
+  </script>
+  </body>
+  </html>

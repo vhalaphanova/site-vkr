@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 2: Конструктор</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .constructor-task {
+      background: #fff;
+      border: 1px solid #d0dae8;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .task-info {
+      flex: 1 1 300px;
+    }
+    .task-info strong {
+      color: #345f96;
+    }
+    .input-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex: 1 1 250px;
+    }
+    .input-group input {
+      padding: 10px 15px;
+      border: 2px solid #d0dae8;
+      border-radius: 8px;
+      font-size: 16px;
+      width: 100%;
+      transition: border-color 0.2s;
+    }
+    .input-group input:focus {
+      outline: none;
+      border-color: #4a7cbf;
+    }
+    .input-group input.success {
+      border-color: #137333;
+      background: #e6f4ea;
+    }
+    .input-group input.error {
+      border-color: #c5221f;
+      background: #fce8e6;
+      animation: shake 0.4s;
+    }
+    .check-btn {
+      padding: 10px 15px;
+      background: #4a7cbf;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .check-btn:hover {
+      background: #345f96;
+    }
+    .check-btn:disabled {
+      background: #a0b8d4;
+      cursor: not-allowed;
+    }
+    .hint-text {
+      font-size: 13px;
+      color: #777;
+      margin-top: 5px;
+      display: block;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Учебный ресурс: Экспрессивная сила русского суффикса</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="theory.html">Теория</a>
+    <a href="practice.html" class="active">Практика</a>
+  </nav>
+
+  <main>
+    <p><a href="practice-adjectives.html" class="back-link">← Назад к шагам (Прилагательные)</a></p>
+
+    <section class="task">
+      <h2>Шаг 2. Конструктор</h2>
+      <p><strong>Задание:</strong> Образуйте от данных прилагательных новые слова с нужным оттенком значения. Впишите получившееся слово в поле и нажмите «Проверить».</p>
+
+      <!-- Задача 1 -->
+      <div class="constructor-task">
+        <div class="task-info">
+          <span>1. От слова <strong>«красный»</strong> образуйте прилагательное со значением <strong>«чуть-чуть красный»</strong> (слабая степень).</span>
+          <span class="hint-text">Подсказка: используйте суффикс -оват-</span>
+        </div>
+        <div class="input-group">
+          <input type="text" id="input1" placeholder="Ваш ответ..." data-answers="красноватый,красноватая,красноватое">
+          <button class="check-btn" onclick="checkInput('input1')">Проверить</button>
+        </div>
+      </div>
+
+      <!-- Задача 2 -->
+      <div class="constructor-task">
+        <div class="task-info">
+          <span>2. От слова <strong>«злой»</strong> образуйте прилагательное со значением <strong>«очень злой»</strong> (сильная степень).</span>
+          <span class="hint-text">Подсказка: используйте суффикс -ущ-</span>
+        </div>
+        <div class="input-group">
+          <input type="text" id="input2" placeholder="Ваш ответ..." data-answers="злющий,злющая,злющее">
+          <button class="check-btn" onclick="checkInput('input2')">Проверить</button>
+        </div>
+      </div>
+
+      <!-- Задача 3 -->
+      <div class="constructor-task">
+        <div class="task-info">
+          <span>3. От слова <strong>«синий»</strong> образуйте прилагательное с <strong>ласкательным</strong> оттенком.</span>
+          <span class="hint-text">Подсказка: используйте суффикс -еньк-</span>
+        </div>
+        <div class="input-group">
+          <input type="text" id="input3" placeholder="Ваш ответ..." data-answers="синенький,синенькая,синенькое">
+          <button class="check-btn" onclick="checkInput('input3')">Проверить</button>
+        </div>
+      </div>
+
+      <!-- Задача 4 -->
+      <div class="constructor-task">
+        <div class="task-info">
+          <span>4. От слова <strong>«скучный»</strong> образуйте прилагательное со значением <strong>«слегка скучный»</strong> (слабая степень).</span>
+          <span class="hint-text">Подсказка: используйте суффикс -оват-</span>
+        </div>
+        <div class="input-group">
+          <input type="text" id="input4" placeholder="Ваш ответ..." data-answers="скучноватый,скучноватая,скучноватое">
+          <button class="check-btn" onclick="checkInput('input4')">Проверить</button>
+        </div>
+      </div>
+
+      <!-- Задача 5 -->
+      <div class="constructor-task">
+        <div class="task-info">
+          <span>5. От слова <strong>«тяжёлый»</strong> образуйте прилагательное со значением <strong>«очень тяжёлый»</strong> (сильная степень).</span>
+          <span class="hint-text">Подсказка: используйте суффикс -енн-</span>
+        </div>
+        <div class="input-group">
+          <input type="text" id="input5" placeholder="Ваш ответ..." data-answers="тяжеленный,тяжеленная,тяжеленное,тяжёленный,тяжёленная,тяжёленное">
+          <button class="check-btn" onclick="checkInput('input5')">Проверить</button>
+        </div>
+      </div>
+
+      <!-- Задача 6 -->
+      <div class="constructor-task">
+        <div class="task-info">
+          <span>6. От слова <strong>«целый»</strong> образуйте прилагательное с <strong>усиленной лаской</strong>.</span>
+          <span class="hint-text">Подсказка: используйте суффикс -ёхоньк-</span>
+        </div>
+        <div class="input-group">
+          <input type="text" id="input6" placeholder="Ваш ответ..." data-answers="целехонький,целехонькая,целехонькое,целёхонький,целёхонькая,целёхонькое">
+          <button class="check-btn" onclick="checkInput('input6')">Проверить</button>
+        </div>
+      </div>
+
+     
+      <div id="task-result" class="result-message" style="display: none; margin-top: 30px;"></div>
+      
+      <div style="margin-top: 20px; text-align: center;">
+        <button id="reset-btn" class="btn" style="background: #fce8e6; color: #c5221f; border: 1px solid #c5221f; display: none;">Пройти заново</button>
+      </div>
+    </section>
+
+    <div class="bottom-nav" style="margin-top: 40px; display: flex; justify-content: space-between;">
+      <a href="adj-task1.html" class="btn">← Назад к Шагу 1</a>
+      <a href="#" class="btn" id="next-btn" style="display: none;">Далее →</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2027. Учебный ресурс по теме «Экспрессивные суффиксы».
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const nextBtn = document.getElementById('next-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const resultDiv = document.getElementById('task-result');
+      const inputs = document.querySelectorAll('.input-group input');
+      
+      let completedTasks = 0;
+      const totalTasks = inputs.length;
+
+      // Восстановление
+      if (localStorage.getItem('adj_task2_done') === 'true') {
+        inputs.forEach(input => {
+          input.disabled = true;
+          input.classList.add('success');
+          input.value = 'Верно!';
+          input.nextElementSibling.disabled = true;
+        });
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result-message success';
+        resultDiv.innerText = '✅ Вы уже успешно выполнили это задание!';
+        nextBtn.style.display = 'inline-block';
+        resetBtn.style.display = 'inline-block';
+      }
+
+      resetBtn.addEventListener('click', () => {
+        localStorage.removeItem('adj_task2_done');
+        location.reload();
+      });
+
+      // Функция проверки
+      window.checkInput = function(inputId) {
+        const input = document.getElementById(inputId);
+        const button = input.nextElementSibling;
+        // Заменяем ё на е для удобства
+        const userAnswer = input.value.trim().toLowerCase().replace(/ё/g, 'е');
+        const correctAnswers = input.getAttribute('data-answers').split(',').map(ans => ans.replace(/ё/g, 'е'));
+
+        if (!userAnswer) {
+          alert('Пожалуйста, введите ответ.');
+          return;
+        }
+
+        if (correctAnswers.includes(userAnswer)) {
+          // ПРАВИЛЬНО
+          input.classList.remove('error');
+          input.classList.add('success');
+          input.disabled = true;
+          button.disabled = true;
+          button.textContent = 'Верно';
+          completedTasks++;
+
+          if (completedTasks === totalTasks) {
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result-message success';
+            resultDiv.innerText = '🎉 Отлично! Вы правильно образовали все 6 прилагательных.';
+            nextBtn.style.display = 'inline-block';
+            resetBtn.style.display = 'inline-block';
+            localStorage.setItem('adj_task2_done', 'true');
+          }
+        } else {
+          // НЕПРАВИЛЬНО
+          input.classList.remove('success');
+          input.classList.add('error');
+          setTimeout(() => {
+            input.classList.remove('error');
+          }, 800);
+        }
+      };
+    });
+  </script>
+</body>
+</html>

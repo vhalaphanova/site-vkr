@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шаг 1: Найди пару — Глаголы</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .match-container {
+      display: flex;
+      gap: 20px;
+      justify-content: space-between;
+      margin-top: 20px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #d0dae8;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .match-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .col-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .match-item {
+      padding: 14px 12px;
+      text-align: center;
+      background: #f4f8fd;
+      border: 2px solid #d0dae8;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .match-item:hover:not(.matched) {
+      background: #e3effc;
+      border-color: #4a7cbf;
+    }
+    .match-item.selected {
+      background: #dbeafe;
+      border-color: #2563eb;
+      color: #1e40af;
+      transform: scale(1.02);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+    }
+    .match-item.matched {
+      background: #e6f4ea;
+      border-color: #137333;
+      color: #137333;
+      cursor: default;
+      opacity: 0.85;
+    }
+    .match-item.wrong {
+      animation: shake 0.4s;
+      background: #fce8e6;
+      border-color: #c5221f;
+      color: #c5221f;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .btn-reset-custom {
+      display: inline-block;
+      padding: 10px 24px;
+      background: #fff;
+      color: #c5221f;
+      border: 1px solid #f5c2c0;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-reset-custom:hover {
+      background: #fce8e6;
+      border-color: #c5221f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Учебный ресурс: Экспрессивная сила русского суффикса</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="theory.html">Теория</a>
+    <a href="practice.html" class="active">Практика</a>
+  </nav>
+
+  <main>
+    <p><a href="practice-verbs.html" class="back-link">← Назад к шагам (Глаголы)</a></p>
+
+    <section class="task">
+      <h2>Шаг 1. Найди пару</h2>
+      <p><strong>Задание:</strong> Соедините нейтральный глагол из левого столбца с его экспрессивной формой из правого (с суффиксами <strong>-ану-</strong> или <strong>-ива-/-ыва-</strong>). Нажмите на слово в одном столбце, затем — на его пару в другом.</p>
+
+      <div class="match-container">
+        <div class="match-column" id="left-col">
+          <div class="col-title">Нейтральный глагол</div>
+          <div class="match-item" data-side="left" data-pair="1">толкнуть</div>
+          <div class="match-item" data-side="left" data-pair="2">смотреть</div>
+          <div class="match-item" data-side="left" data-pair="3">резать</div>
+          <div class="match-item" data-side="left" data-pair="4">свистеть</div>
+          <div class="match-item" data-side="left" data-pair="5">крикнуть</div>
+          <div class="match-item" data-side="left" data-pair="6">стучать</div>
+          <div class="match-item" data-side="left" data-pair="7">рубить</div>
+          <div class="match-item" data-side="left" data-pair="8">читать</div>
+        </div>
+
+        <div class="match-column" id="right-col">
+          <div class="col-title">Экспрессивная форма</div>
+          <div class="match-item" data-side="right" data-pair="1">толкануть</div>
+          <div class="match-item" data-side="right" data-pair="2">поглядывать</div>
+          <div class="match-item" data-side="right" data-pair="3">резануть</div>
+          <div class="match-item" data-side="right" data-pair="4">насвистывать</div>
+          <div class="match-item" data-side="right" data-pair="5">крикануть</div>
+          <div class="match-item" data-side="right" data-pair="6">постукивать</div>
+          <div class="match-item" data-side="right" data-pair="7">рубануть</div>
+          <div class="match-item" data-side="right" data-pair="8">почитывать</div>
+        </div>
+      </div>
+
+      <div id="task-result" class="result-message" style="display: none; margin-top: 25px;"></div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <button type="button" class="btn-reset-custom" id="reset-btn" style="display: none;">Пройти заново</button>
+      </div>
+    </section>
+
+    <div class="bottom-nav" style="margin-top: 40px; display: flex; justify-content: space-between;">
+      <a href="practice-verbs.html" class="btn">← К списку шагов</a>
+      <a href="verbs-task2.html" class="btn" id="next-btn" style="display: none;">Далее →</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2027. Учебный ресурс по теме «Экспрессивные суффиксы».
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const rightCol = document.getElementById('right-col');
+      const items = document.querySelectorAll('.match-item');
+      const resultDiv = document.getElementById('task-result');
+      const nextBtn = document.getElementById('next-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      let selectedItem = null;
+      let matchedCount = 0;
+      const totalPairs = 8;
+
+      // Перемешиваем карточки в правом столбце при загрузке
+      const rightItems = Array.from(rightCol.querySelectorAll('.match-item'));
+      rightItems.sort(() => Math.random() - 0.5).forEach(item => rightCol.appendChild(item));
+
+      // Восстановление прогресса
+      if (localStorage.getItem('verbs_task1_done') === 'true') {
+        items.forEach(item => item.classList.add('matched'));
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result-message success';
+        resultDiv.textContent = '✅ Вы уже успешно соединили все пары глаголов!';
+        nextBtn.style.display = 'inline-block';
+        resetBtn.style.display = 'inline-block';
+        matchedCount = totalPairs;
+      }
+
+      resetBtn.addEventListener('click', () => {
+        localStorage.removeItem('verbs_task1_done');
+        location.reload();
+      });
+
+      items.forEach(item => {
+        item.addEventListener('click', () => {
+          if (item.classList.contains('matched')) return;
+
+          if (!selectedItem || selectedItem.getAttribute('data-side') === item.getAttribute('data-side')) {
+            items.forEach(i => i.classList.remove('selected'));
+            item.classList.add('selected');
+            selectedItem = item;
+            return;
+          }
+
+          const firstPair = selectedItem.getAttribute('data-pair');
+          const secondPair = item.getAttribute('data-pair');
+
+          if (firstPair === secondPair) {
+            selectedItem.classList.remove('selected');
+            selectedItem.classList.add('matched');
+            item.classList.add('matched');
+            selectedItem = null;
+            matchedCount++;
+
+            if (matchedCount === totalPairs) {
+              resultDiv.style.display = 'block';
+              resultDiv.className = 'result-message success';
+              resultDiv.textContent = '🎉 Отлично! Все 8 пар глаголов найдены верно.';
+              nextBtn.style.display = 'inline-block';
+              resetBtn.style.display = 'inline-block';
+              localStorage.setItem('verbs_task1_done', 'true');
+            }
+          } else {
+            const tempFirst = selectedItem;
+            tempFirst.classList.remove('selected');
+            tempFirst.classList.add('wrong');
+            item.classList.add('wrong');
+            selectedItem = null;
+
+            setTimeout(() => {
+              tempFirst.classList.remove('wrong');
+              item.classList.remove('wrong');
+            }, 400);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

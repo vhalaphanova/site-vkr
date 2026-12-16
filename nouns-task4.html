@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 4: Стилистический фильтр</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .style-card {
+      background: #fff;
+      border: 1px solid #d0dae8;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .style-card h3 {
+      margin-top: 0;
+      color: #345f96;
+      font-size: 18px;
+      border-bottom: 2px solid #f4f8fd;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+    .text-block {
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* Кликабельные слова */
+    .clickable-word {
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: #e3effc; /* Все слова светятся одинаково */
+      color: #345f96;
+      font-weight: 500;
+      transition: all 0.2s;
+      border-bottom: 2px dashed #4a7cbf;
+      user-select: none;
+      display: inline-block;
+    }
+    .clickable-word:hover {
+      background-color: #d0e3f8;
+    }
+
+    /* Стили для найденных ошибок и исправлений */
+    .clickable-word.found {
+      background-color: transparent;
+      color: #999;
+      text-decoration: line-through;
+      border-bottom: none;
+      cursor: default;
+    }
+
+    .correction-box {
+      display: inline-block;
+      background: #e6f4ea;
+      color: #137333;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      margin-left: 5px;
+      font-weight: bold;
+      border: 1px solid #137333;
+      animation: fadeIn 0.5s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Тряска при ошибке */
+    .error-shake {
+      animation: shake 0.4s;
+      background-color: #fce8e6 !important;
+      color: #c5221f !important;
+      border-color: #c5221f !important;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-4px); }
+      100% { transform: translateX(0); }
+    }
+
+    .success-block {
+      opacity: 0.6;
+      pointer-events: none;
+      background: #f9fbfd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Учебный ресурс: Экспрессивная сила русского суффикса</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="theory.html">Теория</a>
+    <a href="practice.html" class="active">Практика</a>
+  </nav>
+
+  <main>
+    <p><a href="practice-nouns.html" class="back-link">← Назад к шагам (Существительные)</a></p>
+
+    <section class="task">
+      <h2>Шаг 4. Стилистический фильтр</h2>
+      <p><strong>Задание:</strong> Нажимайте только на те слова, которые <strong>нарушают стиль</strong> текста (или, в 4-м тексте, наоборот — делают его слишком сухим). Осторожно: среди подсвеченных слов есть ловушки — они подходят по стилю, их трогать не нужно!</p>
+
+      <!-- ТЕКСТ 1: ДЕЛОВОЙ -->
+      <div class="style-card" data-task-id="official">
+        <h3>1. Официально-деловой стиль</h3>
+        <div class="text-block">
+          <p>Уважаемый Иван Иванович!</p>
+          <p>
+            Мы получили вашу 
+            <span class="clickable-word" data-correct="true" data-fix="(официальную бумагу)">бумаженцию</span> 
+            и изучили её. В приложении вы отправили 
+            <span class="clickable-word" data-correct="false">документы</span> 
+            и <span class="clickable-word" data-correct="true" data-fix="(документацию)">книжонку</span>.
+            Просим вас заполнить 
+            <span class="clickable-word" data-correct="true" data-fix="(бланк)">бланчишко</span>.
+          </p>
+          <p>С уважением, администрация.</p>
+        </div>
+      </div>
+
+      <!-- ТЕКСТ 2: НАУЧНЫЙ -->
+      <div class="style-card" data-task-id="scientific">
+        <h3>2. Научный стиль</h3>
+        <div class="text-block">
+          <p>
+            Белый медведь — это крупный 
+            <span class="clickable-word" data-correct="true" data-fix="(хищник)">зверюга</span>, 
+            обитающий в Арктике. Его 
+            <span class="clickable-word" data-correct="true" data-fix="(лапы)">лапищи</span> 
+            покрыты густой шерстью, а 
+            <span class="clickable-word" data-correct="true" data-fix="(уши)">ушки</span> 
+            имеют небольшой размер. В суровые 
+            <span class="clickable-word" data-correct="true" data-fix="(морозы)">морозцы</span> 
+            животное преодолевает большие расстояния, питаясь 
+            <span class="clickable-word" data-correct="false">рыбой</span>.
+          </p>
+        </div>
+      </div>
+
+      <!-- ТЕКСТ 3: ПУБЛИЦИСТИЧЕСКИЙ -->
+      <div class="style-card" data-task-id="journalistic">
+        <h3>3. Публицистический стиль (новость)</h3>
+        <div class="text-block">
+          <p>
+            Вчера в центре города открылась новая 
+            <span class="clickable-word" data-correct="true" data-fix="(библиотека)">библиотечка</span>. 
+            На церемонию пришли 
+            <span class="clickable-word" data-correct="true" data-fix="(гости)">гостишки</span> 
+            и представители мэрии. В просторных 
+            <span class="clickable-word" data-correct="true" data-fix="(помещениях)">комнатушках</span> 
+            уже расставлены стеллажи с редкими 
+            <span class="clickable-word" data-correct="true" data-fix="(книгами)">книжонками</span>.
+            Открытие посетил 
+            <span class="clickable-word" data-correct="false">мэр</span> города.
+          </p>
+        </div>
+      </div>
+
+      <!-- ТЕКСТ 4: ХУДОЖЕСТВЕННЫЙ (Обратная задача) -->
+      <div class="style-card" data-task-id="artistic">
+        <h3>4. Художественный стиль (Обратная задача)</h3>
+        <p style="font-size: 14px; color: #555; margin-bottom: 10px;">Здесь текст слишком «сухой». Нажмите на скучные слова, чтобы добавить им экспрессии.</p>
+        <div class="text-block">
+          <p>
+            На пороге стоял старый 
+            <span class="clickable-word" data-correct="true" data-fix="(домишко)">дом</span> 
+            с покосившейся крышей. Из двери выглянула маленькая 
+            <span class="clickable-word" data-correct="true" data-fix="(собачонка)">собака</span> 
+            и залаяла тонким 
+            <span class="clickable-word" data-correct="true" data-fix="(голоском)">голосом</span>.
+            В окне тускло горел 
+            <span class="clickable-word" data-correct="false">свет</span>.
+          </p>
+        </div>
+      </div>
+
+      <div id="task-result" class="result-message" style="display: none; margin-top: 30px;"></div>
+      
+      <div style="margin-top: 20px; text-align: center;">
+        <button id="reset-btn" class="btn" style="background: #fce8e6; color: #c5221f; border: 1px solid #c5221f; display: none;">Пройти заново</button>
+      </div>
+    </section>
+
+    <div class="bottom-nav" style="margin-top: 40px; display: flex; justify-content: space-between;">
+      <a href="nouns-task3.html" class="btn">← Назад к Шагу 3</a>
+      <a href="#" class="btn" id="next-btn" style="display: none;">Далее →</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2027. Учебный ресурс по теме «Экспрессивные суффиксы».
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const styleCards = document.querySelectorAll('.style-card');
+      const nextBtn = document.getElementById('next-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const resultDiv = document.getElementById('task-result');
+      
+      let completedCards = 0;
+      const totalCards = styleCards.length;
+
+      // Восстановление при перезагрузке
+      if (localStorage.getItem('nouns_task4_done') === 'true') {
+        styleCards.forEach(card => {
+          card.classList.add('success-block');
+          const words = card.querySelectorAll('.clickable-word[data-correct="true"]');
+          words.forEach(word => {
+            word.classList.add('found');
+            const fix = word.getAttribute('data-fix');
+            const span = document.createElement('span');
+            span.className = 'correction-box';
+            span.textContent = fix;
+            word.after(span);
+          });
+          card.querySelectorAll('.clickable-word').forEach(w => w.style.pointerEvents = 'none');
+        });
+
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result-message success';
+        resultDiv.innerText = '✅ Вы уже успешно выполнили это задание!';
+        nextBtn.style.display = 'inline-block';
+        resetBtn.style.display = 'inline-block';
+      }
+
+      resetBtn.addEventListener('click', () => {
+        localStorage.removeItem('nouns_task4_done');
+        location.reload();
+      });
+
+      // Обработка кликов
+      styleCards.forEach(card => {
+        const words = card.querySelectorAll('.clickable-word');
+        const totalToFind = card.querySelectorAll('.clickable-word[data-correct="true"]').length;
+        let foundInCard = 0;
+
+        words.forEach(word => {
+          word.addEventListener('click', () => {
+            if (word.classList.contains('found')) return;
+            
+            const isCorrect = word.getAttribute('data-correct') === 'true';
+
+            if (isCorrect) {
+              word.classList.add('found');
+              const fix = word.getAttribute('data-fix');
+              const span = document.createElement('span');
+              span.className = 'correction-box';
+              span.textContent = fix;
+              word.after(span);
+
+              foundInCard++;
+
+              if (foundInCard === totalToFind) {
+                card.classList.add('success-block');
+                completedCards++;
+
+                if (completedCards === totalCards) {
+                  resultDiv.style.display = 'block';
+                  resultDiv.className = 'result-message success';
+                  resultDiv.innerText = '🎉 Превосходно! Вы разобрались, как работают суффиксы в разных стилях речи и не попались в ловушки!';
+                  nextBtn.style.display = 'inline-block';
+                  resetBtn.style.display = 'inline-block';
+                  localStorage.setItem('nouns_task4_done', 'true');
+                }
+              }
+            } else {
+              // ЛОВУШКА (неправильный клик)
+              word.classList.add('error-shake');
+              setTimeout(() => {
+                word.classList.remove('error-shake');
+              }, 500);
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шаг 4: Режиссёр сцены — Глаголы</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .scene-box { background: #fff; padding: 25px; border-radius: 10px; border: 1px solid #d0dae8; box-shadow: 0 2px 8px rgba(0,0,0,0.03); font-size: 19px; line-height: 1.8; color: #1e293b; margin-top: 20px; }
+    .verb-slot { display: inline-block; padding: 2px 10px; margin: 0 2px; background: #eef4fc; border: 2px solid #93c5fd; border-radius: 6px; font-weight: 600; color: #1d4ed8; cursor: pointer; transition: all 0.2s; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .verb-slot:hover:not(.answered) { background: #dbeafe; border-color: #2563eb; }
+    .verb-slot.active { background: #2563eb; color: #fff; border-color: #1e40af; }
+    .verb-slot.correct-slot { background: #e6f4ea; border-color: #137333; color: #137333; cursor: default; }
+    .verb-slot.wrong-slot { background: #fce8e6; border-color: #c5221f; color: #c5221f; cursor: default; }
+    .editor-panel { margin-top: 20px; padding: 20px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; display: none; }
+    .panel-title { font-size: 16px; font-weight: 600; color: #334155; margin-bottom: 12px; }
+    .options-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .opt-btn { padding: 10px 18px; background: #fff !important; color: #1e293b !important; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+    .opt-btn:hover { background: #e3effc !important; color: #1d4ed8 !important; border-color: #4a7cbf; }
+    .hint-msg { margin-top: 12px; font-size: 15px; font-weight: 500; }
+    .hint-msg.ok { color: #137333; }
+    .hint-msg.err { color: #c5221f; }
+    .btn-reset-custom { display: inline-block; padding: 10px 24px; background: #fff !important; color: #c5221f !important; border: 1px solid #f5c2c0; border-radius: 6px; font-size: 16px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+    .btn-reset-custom:hover { background: #fce8e6 !important; border-color: #c5221f; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Учебный ресурс: Экспрессивная сила русского суффикса</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="theory.html">Теория</a>
+    <a href="practice.html" class="active">Практика</a>
+  </nav>
+
+  <main>
+    <p><a href="practice-verbs.html" class="back-link">← Назад к шагам (Глаголы)</a></p>
+
+    <section class="task">
+      <h2>Шаг 4. Режиссёр сцены</h2>
+      <p><strong>Задание:</strong> Перед вами рассказ с обычными глаголами. Нажмите на каждый выделенный глагол и выберите: заменить его на экспрессивный (с суффиксом <strong>-ива-/-ыва-</strong> или <strong>-ану-</strong>) или оставить без изменений.</p>
+
+            <div class="scene-box">
+        Утром кот Барсик тихонько <span class="verb-slot" data-id="0">смотрел</span> на стол, где стояла миска со сметаной. 
+        Хозяин спокойно <span class="verb-slot" data-id="1">читал</span> книгу и ничего не замечал. 
+        Чтобы добраться до лакомства, кот с разбегу <span class="verb-slot" data-id="2">толкнул</span> табуретку поближе к столу! 
+        От неожиданности хозяин <span class="verb-slot" data-id="3">вскочил</span> со стула. 
+        Барсик испугался и мгновенно <span class="verb-slot" data-id="4">юркнул</span> под диван. 
+        Через минуту он уже легонько <span class="verb-slot" data-id="5">стучал</span> хвостом по полу.
+      </div>
+
+
+      <div class="editor-panel" id="editor-panel">
+        <div class="panel-title" id="panel-title">Выберите решение:</div>
+        <div class="options-row" id="options-row"></div>
+        <div class="hint-msg" id="hint-msg"></div>
+      </div>
+
+      <div id="task-result" class="result-message" style="display: none; margin-top: 25px;"></div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <button type="button" class="btn-reset-custom" id="reset-btn" style="display: none;">Пройти заново</button>
+      </div>
+    </section>
+
+    <div class="bottom-nav" style="margin-top: 40px; display: flex; justify-content: space-between;">
+      <a href="verbs-task3.html" class="btn">← Назад к Шагу 3</a>
+      <a href="practice.html" class="btn" id="next-btn" style="display: none;">К разделам практики →</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2027. Учебный ресурс по теме «Экспрессивные суффиксы».
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tasks = [
+        { word: 'смотрел', finalWord: 'поглядывал', options: [{ text: 'поглядывал', correct: true }, { text: 'глянул', correct: false }, { text: 'оставить без изменений', correct: false }], hint: 'Суффикс -ыва- передаёт здесь тихое, выжидающее, повторяющееся действие.' },
+        { word: 'читал', finalWord: 'почитывал', options: [{ text: 'почитывал', correct: true }, { text: 'прочитал', correct: false }, { text: 'оставить без изменений', correct: false }], hint: 'Суффикс -ыва- показывает неспешное, расслабленное действие.' },
+        { word: 'толкнул', finalWord: 'толканул', options: [{ text: 'толканул', correct: true }, { text: 'поталкивал', correct: false }, { text: 'оставить без изменений', correct: false }], hint: 'Суффикс -ану- передаёт резкий, сильный, внезапный удар с разбегу.' },
+        { word: 'вскочил', finalWord: 'вскочил', options: [{ text: 'оставить без изменений', correct: true }, { text: 'вскакивал', correct: false }, { text: 'подскакивал', correct: false }], hint: 'Слово-ловушка: действие было мгновенным и однократным, менять его не нужно.' },
+        { word: 'юркнул', finalWord: 'юркнул', options: [{ text: 'оставить без изменений', correct: true }, { text: 'нырял', correct: false }, { text: 'шмыгал', correct: false }], hint: 'Слово-ловушка: глагол «юркнул» уже точно передаёт быстрое однократное движение.' },
+        { word: 'стучал', finalWord: 'постукивал', options: [{ text: 'постукивал', correct: true }, { text: 'стуканул', correct: false }, { text: 'оставить без изменений', correct: false }], hint: 'Суффикс -ива- показывает лёгкое, тихое, повторяющееся движение хвостом.' }
+      ];
+
+      const slots = document.querySelectorAll('.verb-slot');
+      const panel = document.getElementById('editor-panel');
+      const panelTitle = document.getElementById('panel-title');
+      const optionsRow = document.getElementById('options-row');
+      const hintMsg = document.getElementById('hint-msg');
+      const resultDiv = document.getElementById('task-result');
+      const resetBtn = document.getElementById('reset-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      resetBtn.addEventListener('click', () => location.reload());
+
+      slots.forEach((slot, index) => {
+        slot.addEventListener('click', () => {
+          if (slot.classList.contains('answered')) return;
+          slots.forEach(s => s.classList.remove('active'));
+          slot.classList.add('active');
+
+          const task = tasks[index];
+          panel.style.display = 'block';
+          panelTitle.textContent = `Как поступим с глаголом «${task.word}»?`;
+          hintMsg.textContent = '';
+          hintMsg.className = 'hint-msg';
+          optionsRow.innerHTML = '';
+
+          [...task.options].sort(() => Math.random() - 0.5).forEach(opt => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'opt-btn';
+            btn.textContent = opt.text;
+
+            btn.addEventListener('click', () => {
+              slot.classList.remove('active');
+              slot.classList.add('answered');
+              slot.textContent = task.finalWord;
+              optionsRow.innerHTML = '';
+              answeredCount++;
+
+              if (opt.correct) {
+                correctCount++;
+                slot.classList.add('correct-slot');
+                hintMsg.className = 'hint-msg ok';
+                hintMsg.textContent = '✅ Верно! ' + task.hint;
+              } else {
+                slot.classList.add('wrong-slot');
+                hintMsg.className = 'hint-msg err';
+                hintMsg.textContent = `❌ Ошибка (выбрано: «${opt.text}»). Правильно: «${task.finalWord}». ${task.hint}`;
+              }
+
+              if (answeredCount === tasks.length) {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result-message success';
+                resultDiv.textContent = `🎉 Задание завершено! Верных ответов: ${correctCount} из ${tasks.length}.`;
+                resetBtn.style.display = 'inline-block';
+                nextBtn.style.display = 'inline-block';
+              }
+            });
+            optionsRow.appendChild(btn);
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
